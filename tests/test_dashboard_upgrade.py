@@ -223,3 +223,85 @@ def test_router_module_functions():
     assert callable(get_cached_models)
     assert callable(get_cached_telemetry)
     assert callable(get_cached_trajectory_predictions)
+
+
+# ==============================================================================
+# 7. STAGE 2: 3D TURBOFAN VISUALIZATION TESTS
+# ==============================================================================
+
+def test_threejs_local_assets_exist():
+    """Verify local Three.js and OrbitControls bundles exist and have non-zero size."""
+    from vanguard.app.threejs_viewer import ORBIT_CONTROLS_PATH, THREE_JS_PATH, load_local_js_bundle
+
+    assert THREE_JS_PATH.exists(), f"Missing local Three.js bundle at {THREE_JS_PATH}"
+    assert ORBIT_CONTROLS_PATH.exists(), f"Missing local OrbitControls at {ORBIT_CONTROLS_PATH}"
+    assert THREE_JS_PATH.stat().st_size > 100_000, "three.min.js file unexpectedly small"
+    assert ORBIT_CONTROLS_PATH.stat().st_size > 10_000, "OrbitControls.js file unexpectedly small"
+
+    three_code, orbit_code = load_local_js_bundle()
+    assert len(three_code) > 100_000
+    assert len(orbit_code) > 10_000
+
+
+def test_threejs_html_generation_structure():
+    """Verify generated 3D HTML contains required DOM elements, controls, and canvas container."""
+    from vanguard.app.threejs_viewer import generate_turbofan_html
+
+    html = generate_turbofan_html(height=560, reduced_motion=False)
+    assert isinstance(html, str)
+    assert "<!DOCTYPE html>" in html
+    assert 'id="canvas-container"' in html
+    assert 'id="fps-counter"' in html
+    assert "OrbitControls" in html
+    assert "setCutawayMode" in html
+    assert "highlightSection" in html
+    assert "toggleAnimation" in html
+    assert "toggleAirflow" in html
+    assert "resetCamera" in html
+
+
+def test_threejs_html_reduced_motion_config():
+    """Verify reduced_motion flag is correctly embedded in configuration JSON."""
+    from vanguard.app.threejs_viewer import generate_turbofan_html
+
+    html_active = generate_turbofan_html(reduced_motion=True)
+    assert '"reducedMotion": true' in html_active
+
+    html_inactive = generate_turbofan_html(reduced_motion=False)
+    assert '"reducedMotion": false' in html_inactive
+
+
+def test_threejs_html_cutaway_and_highlight_modes():
+    """Verify cutaway and highlight mode parameters configure HTML properly."""
+    from vanguard.app.threejs_viewer import generate_turbofan_html
+
+    html = generate_turbofan_html(initial_cutaway="cutaway_180", initial_highlight="combustor")
+    assert '"initialCutaway": "cutaway_180"' in html
+    assert '"initialHighlight": "combustor"' in html
+
+
+def test_threejs_html_webgl_fallback_present():
+    """Verify graceful WebGL failure fallback screen exists in DOM."""
+    from vanguard.app.threejs_viewer import generate_turbofan_html
+
+    html = generate_turbofan_html()
+    assert 'id="webgl-fallback"' in html
+    assert "WebGL 3D Context Unavailable" in html
+    assert "hasWebGL" in html
+
+
+def test_threejs_html_mandatory_disclaimer_present():
+    """Verify the mandatory educational disclaimer is present in the 3D HUD."""
+    from vanguard.app.threejs_viewer import generate_turbofan_html
+
+    html = generate_turbofan_html()
+    assert "hud-disclaimer" in html
+    assert "Illustrative Visualization" in html
+    assert "Not a validated physical digital twin" in html
+
+
+def test_render_turbofan_3d_viewer_callable():
+    """Verify the Streamlit component wrapper function is callable."""
+    from vanguard.app.threejs_viewer import render_turbofan_3d_viewer
+    assert callable(render_turbofan_3d_viewer)
+

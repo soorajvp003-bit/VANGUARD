@@ -6,6 +6,8 @@ import streamlit as st
 
 from vanguard.app.components import render_rul_hero_card
 from vanguard.app.inference import PredictionResult
+from vanguard.app.state import get_state
+from vanguard.app.threejs_viewer import render_turbofan_3d_viewer
 
 
 def render_page_turbofan_visualizer(
@@ -23,7 +25,7 @@ def render_page_turbofan_visualizer(
         "Actual sensor telemetry and machine-learning predictions are displayed in the dedicated diagnostic panels below.*"
     )
 
-    # Central RUL Hero Card
+    # Central RUL Hero Card (Distinct ML Prediction Panel)
     render_rul_hero_card(
         predicted_rul=pred_res.predicted_rul,
         lower_bound=pred_res.selected_lower,
@@ -51,28 +53,39 @@ def render_page_turbofan_visualizer(
 
     st.markdown("---")
 
-    # 3D Visualizer Viewport Shell
-    st.markdown("#### 🛠️ 3D Turbofan Assembly Viewport (Stage 1 Shell)")
+    # 3D Visualizer Viewport Container
+    st.markdown("#### 🛠️ Interactive 3D Turbofan Assembly Viewport")
     
+    # Retrieve user preferences from centralized session state
+    reduced_motion = get_state("reduced_motion", False)
+    cutaway_mode = get_state("threejs_cutaway_mode", "cutaway_90")
+
+    # Embedded Procedural Three.js WebGL Component
+    render_turbofan_3d_viewer(
+        height=560,
+        reduced_motion=reduced_motion,
+        initial_cutaway=cutaway_mode,
+    )
+
+    # Viewport Help and Epistemic Legend
     st.markdown(
-        f"""
-        <div style="background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-                    border: 2px dashed #38bdf8; border-radius: 12px; padding: 36px 24px; text-align: center; margin-bottom: 24px;">
-            <div style="font-size: 3rem; margin-bottom: 8px;">✈️</div>
-            <div style="color: #38bdf8; font-size: 1.4rem; font-weight: 700; margin-bottom: 6px;">
-                Illustrative 3D Turbofan Assembly
+        """
+        <div style="background-color: #0f172a; border: 1px solid #334155; padding: 12px 18px; 
+                    border-radius: 6px; margin-top: 10px; margin-bottom: 24px; font-size: 0.82rem; color: #94a3b8;">
+            <div style="color: #38bdf8; font-weight: 700; margin-bottom: 4px;">
+                🎮 3D Navigation Guide & Component Taxonomy:
             </div>
-            <div style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px; margin: 0 auto 16px auto; line-height: 1.5;">
-                Engine #{engine_id} &bull; Cycle {selected_cycle} &bull; Health Status: 
-                <span style="color: {pred_res.health_color}; font-weight: 700;">● {pred_res.health_category}</span>
-                <br/>
-                Procedural WebGL Three.js component ready for Stage 2 integration. Features planned:
-                interactive OrbitControls (rotate/pan/zoom), 90&deg;/180&deg; cutaway casing toggles,
-                animated fan rotation, and illustrative visual health state highlighting.
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <strong>Mouse Controls:</strong> Left-click + drag to orbit &bull; Right-click + drag to pan &bull; Scroll wheel to zoom
+                </div>
+                <div>
+                    <strong>Interactive Toolbar:</strong> Casing cutaway (90&deg; / 180&deg; / Full / Off) &bull; Section spotlight &bull; Pause &bull; Airflow &bull; Reset view
+                </div>
             </div>
-            <div style="display: inline-block; background-color: #0f172a; border: 1px solid #334155; 
-                        padding: 8px 16px; border-radius: 6px; color: #94a3b8; font-size: 0.82rem;">
-                Viewport Height: 520px &bull; WebGL Accelerated &bull; Reduced-Motion Compatible
+            <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #1e293b; color: #64748b; font-size: 0.76rem;">
+                <strong>Epistemic Notice:</strong> Component geometric boundaries (Intake Fan &rarr; Booster LPC &rarr; Core HPC &rarr; Combustor &rarr; HPT &rarr; LPT &rarr; Exhaust) 
+                are illustrative spatial references. Actual C-MAPSS sensor values are processed strictly by the causal Phase 7/8 machine-learning pipeline without unverified physical mappings.
             </div>
         </div>
         """,

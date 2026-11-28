@@ -1,0 +1,44 @@
+{
+  "subphase": "Phase 8.2: Prediction Interval Estimation",
+  "gate_status": "PASSED",
+  "gate_criteria": {
+    "CRIT-8.2.1 (Calibration Partition Isolation)": {
+      "calibration_data": "Phase 2 Validation Engines (20 engines, 4070 cycles)",
+      "test_labels_used": false,
+      "passed": true
+    },
+    "CRIT-8.2.2 (Empirical 90% Coverage >= 88.0%)": {
+      "metric": "Empirical Coverage at 90% Nominal",
+      "target": ">= 88.0%",
+      "observed_pct": 91.0,
+      "observed_count": 91,
+      "passed": true
+    },
+    "CRIT-8.2.3 (Empirical 95% Coverage >= 93.0%)": {
+      "metric": "Empirical Coverage at 95% Nominal",
+      "target": ">= 93.0%",
+      "observed_pct": 96.0,
+      "observed_count": 96,
+      "passed": true
+    },
+    "CRIT-8.2.4 (Physical Lower Bound Non-Negativity)": {
+      "metric": "Min Lower Bound L_min",
+      "observed": 0.0,
+      "passed": true
+    }
+  },
+  "conformal_quantiles": {
+    "q90": 52.63853454589844,
+    "q95": 63.427734375,
+    "norm_q90": 1.9283618834426426,
+    "norm_q95": 2.3073720852806145
+  },
+  "artifacts_generated": [
+    "results\\phase8\\phase8_2_prediction_intervals.csv",
+    "results\\phase8\\phase8_2_conformal_summary.csv",
+    "results\\phase8\\phase8_2_lifestage_coverage.csv",
+    "results\\phase8\\phase8_2_miscovered_engines.csv",
+    "models\\phase8\\auxiliary\\phase8_2_conformal_calibrator.joblib",
+    "reports\\figures\\phase8\\phase8_2_prediction_intervals.png"
+  ]
+}

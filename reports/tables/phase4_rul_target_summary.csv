@@ -1,0 +1,5 @@
+partition,target,rows,minimum,median,mean,maximum,unique_values
+training,RUL,16561,0,103.0,108.37781534931466,361,362
+training,RUL_capped,16561,0,103.0,86.95881891190146,125,126
+validation,RUL,4070,0,101.0,105.48869778869779,268,269
+validation,RUL_capped,4070,0,101.0,86.3022113022113,125,126

@@ -1,0 +1,7 @@
+model_name,display_name,configuration_role,model_parameters,scaling_strategy,random_seed,notes
+linear_regression,Linear Regression,primary,{},standard_scaler,42,Ordinary least squares; median imputation and StandardScaler fitted on training rows.
+ridge,Ridge Regression,primary,"{""alpha"": 1.0}",standard_scaler,42,L2 regularization alpha=1.0; median imputation and StandardScaler fitted on training rows.
+random_forest,Random Forest,primary,"{""max_features"": 1.0, ""min_samples_leaf"": 2, ""n_estimators"": 200, ""n_jobs"": -1, ""random_state"": 42}",none,42,"200 trees, leaf size 2, all predictors eligible per split; median imputation and no scaling."
+svr,Support Vector Regression,primary,"{""C"": 10.0, ""cache_size"": 512, ""epsilon"": 0.1, ""gamma"": ""scale"", ""kernel"": ""rbf"", ""max_iter"": 20000, ""tol"": 0.01}",standard_scaler,42,"RBF kernel; C=10, epsilon=0.1, tolerance=0.01, max_iter=20000, cache_size=512 MB."
+ridge,Ridge Regression,regularization_sensitivity,"{""alpha"": 0.1}",standard_scaler,42,L2 regularization alpha=0.1; median imputation and StandardScaler fitted on training rows.
+ridge,Ridge Regression,regularization_sensitivity,"{""alpha"": 10.0}",standard_scaler,42,L2 regularization alpha=10.0; median imputation and StandardScaler fitted on training rows.

@@ -1,0 +1,462 @@
+﻿[
+    {
+        "path":  ".\\notebooks\\01_dataset_inspection.ipynb",
+        "Hash":  "2EF2E45836E23CCA9BAD82E8998BD249D78DB1F17CFAEDBCE71CFA0E3FD87066"
+    },
+    {
+        "path":  ".\\notebooks\\02_exploratory_data_analysis.ipynb",
+        "Hash":  "5C39AEEB1F073B052470CBA5B5C2AF8B3323FF4F01EED65803178D533A01FAC0"
+    },
+    {
+        "path":  ".\\notebooks\\03_data_preprocessing.ipynb",
+        "Hash":  "F8A12D8E03D75D05164921C1B961FF4443ED0B914BB645F0F97F8B8E3CC4B010"
+    },
+    {
+        "path":  ".\\notebooks\\03_exploratory_data_analysis.ipynb",
+        "Hash":  "782ECC9E6F176A22CF012F4A7617627A3079F7EB85EF09C8D691C63D392E54DB"
+    },
+    {
+        "path":  ".\\notebooks\\04_feature_engineering.ipynb",
+        "Hash":  "1E68E0F3DA684FA9EE3080B4322576B222B48649454EB21ED07BED809893B561"
+    },
+    {
+        "path":  ".\\notebooks\\05_baseline_modeling.ipynb",
+        "Hash":  "1DF0F454D7E000DD6538AB0257436CAC579E8AD67528BC13D46E1007DB225461"
+    },
+    {
+        "path":  ".\\reports\\constant_feature_filter_disabled_metadata.json",
+        "Hash":  "238F084522427930C6B21F02B86D087CE2C5B3C1FFEB39EB2CDFC3BDFFF38A3E"
+    },
+    {
+        "path":  ".\\reports\\constant_feature_filter_metadata.json",
+        "Hash":  "3E2284623A5E8966BDE75314C05852E78509CFBF8E0CD02E68C5ECF5BAE3002C"
+    },
+    {
+        "path":  ".\\reports\\dataset_inspection.json",
+        "Hash":  "EF876ADABDFC6F57A939A7F169EA762181F8C42DDF19FD112D817BAB6D9A3903"
+    },
+    {
+        "path":  ".\\reports\\dataset_inspection.md",
+        "Hash":  "327D6708954F35C6E1D306C266EE5B0A0B8D986D0E0C04DB3D1EE02B85358F5F"
+    },
+    {
+        "path":  ".\\reports\\eda_findings.md",
+        "Hash":  "C9D2831D27671451FDAC865DF115D9E55020AD6C298A64834BA2F7F382AA395C"
+    },
+    {
+        "path":  ".\\reports\\eda_summary.md",
+        "Hash":  "C88576C9451D60CBA0F0CCA211349AF8917F112B663828212E572ECDCDDDC9A6"
+    },
+    {
+        "path":  ".\\reports\\feature_configurations.md",
+        "Hash":  "155734FC74B0233E77FDBC5D21FBEE39540D1841EB2CC690D44755F8DAAED9AC"
+    },
+    {
+        "path":  ".\\reports\\feature_selection_analysis.md",
+        "Hash":  "74A03E5717B9D85E35030B9C201277B699C3113CC18F71E13419426E27C4F8FD"
+    },
+    {
+        "path":  ".\\reports\\phase21_reproducibility_check.json",
+        "Hash":  "A85510E6CDEC07CD52D573EC3FFFC3036B7541DA4005649906945B1F7496E757"
+    },
+    {
+        "path":  ".\\reports\\phase21_reproducibility_reference.json",
+        "Hash":  "2EB1C87812278810B8B04E319D0767189976001CA283BC929CCD73430E7E68A6"
+    },
+    {
+        "path":  ".\\reports\\phase3_eda_report.md",
+        "Hash":  "C6BA50C5C38228E3A99A7E2974BBC9182FD1B665DB966F8E9A40CA24A117DF2A"
+    },
+    {
+        "path":  ".\\reports\\phase3_verification.json",
+        "Hash":  "18D0358952D540A08252AB583F58D4E3D2F766DBE36B7AB45CB746F3CED6EC8A"
+    },
+    {
+        "path":  ".\\reports\\phase4_feature_engineering_report.md",
+        "Hash":  "8B4F742C7DDCC43220938A0EC53AFA3CDD27108CDC6B1479B678A807F5449473"
+    },
+    {
+        "path":  ".\\reports\\phase4_verification.json",
+        "Hash":  "1F3704A1F39D49F23C8901256BA4CAA86D1D0F7B268780B8C25DECA140A2CBAC"
+    },
+    {
+        "path":  ".\\reports\\phase5_baseline_modeling_report.md",
+        "Hash":  "5FF23C51AEF787044359E36640AA5FB013898BAD903CE630EF7CB803766D8DBE"
+    },
+    {
+        "path":  ".\\reports\\phase5_post_implementation_audit_report.md",
+        "Hash":  "951AE65940F021A6EE15E32278EC5544CF397E80F3CB927FA2EF8E53D06C873E"
+    },
+    {
+        "path":  ".\\reports\\phase5_verification.json",
+        "Hash":  "6DFFDE83DE3E53B5A3ED144AA5AD29969107C4821F9B80F700BA7B7026B4348E"
+    },
+    {
+        "path":  ".\\reports\\repeated_split_report.json",
+        "Hash":  "411EA2B24ED0E57F38736E7BF868EA10BCC8774CD1DCE43CA71021DF0813864F"
+    },
+    {
+        "path":  ".\\reports\\repeated_split_report.md",
+        "Hash":  "EF36EC89EFC2E5E857761599F690643A0C007C123FB1B28C6E033D102C16E037"
+    },
+    {
+        "path":  ".\\reports\\split_report.json",
+        "Hash":  "2A00B2F6CB0FAB25A2969BDDACD5DAD88F97A50A1F28BF36A4DA65DA52961414"
+    },
+    {
+        "path":  ".\\reports\\split_report.md",
+        "Hash":  "C8D378D564BA7B6A021AF923B27E51F6BECFB5346972B431B305C8EE28D1462A"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_early_late_sensor_comparison.png",
+        "Hash":  "B768AA9C6D0EE0664E4A4BB15D37802EE4081741DF07B410E42AFF5608623DEB"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_operating_setting_distributions.png",
+        "Hash":  "57C91C63BB02C549B621A9EF3528EE9C1A26A93738504D03A1A2CC6BD4D618AD"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_representative_sensor_trajectories.png",
+        "Hash":  "2DECDED19C4CD76AFF443BA3552C0D69DFF9FBB0F14D05B17B80EC38904FCF00"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_sensor_correlation.png",
+        "Hash":  "94BDA5CC50B503AC61D0768C5DE7F013D597084D9BF16BE80880E46DC011C593"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_sensor_distributions.png",
+        "Hash":  "E7E13DD5778D879D382B37F0584CACFD78986AF805ABCE7877DA6111A1CF3DA6"
+    },
+    {
+        "path":  ".\\reports\\figures\\fd001_trajectory_lengths.png",
+        "Hash":  "A815EB5383F99B2DB4119C2F6BB752D497682EDA026EFFE6C4FC4DCD364D327D"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase21_iqr_outliers_by_stage_and_cycle.png",
+        "Hash":  "ABDBD239D3ADF1B389EB8349E63D24F115DBE846F41B651B00250AAA75F782E7"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase21_iqr_outlier_engine_counts.png",
+        "Hash":  "C7E719109E2399F3A70AE9ADB3AE9EABAADBD429F943EAD2E4237C275F81662C"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase21_sensor_correlation_distributions.png",
+        "Hash":  "34E4FC5B10F43B230168ED0674BF04604CCD3439166F7D20895C7E32901F75EF"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase21_sensor_correlation_stage_heatmaps.png",
+        "Hash":  "13F35E019F91685F1CCC3220BE6576161A47F5255ADB0DE5124ABAC22C73CD38"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_early_late_sensor_comparison.png",
+        "Hash":  "481E2DA201C1CE2AC6D7925092251B828BAC3ACCE60DDC11C891C03070BF39D4"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_engine_lifecycles.png",
+        "Hash":  "139AE4306783FE1D42CD2815BE491966F72A9E9F1DB538B27CEE2B34D3AB7E1F"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_individual_engine_trajectories.png",
+        "Hash":  "B72ABBE1A0D72F2B94C04AF81FEBAE645FC66D34DAB5A0F39C40D1A635B8912A"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_selected_sensor_vs_rul.png",
+        "Hash":  "CBB412D8B8A16C5A0D1D72D8570279781E30F67CFC33F20F80EB9EBA7960E776"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_sensor_correlation_heatmap.png",
+        "Hash":  "83FCB758AE444E80248EF00A7656A2132F7F96A16A36BB5419E609E0B6CA3CAF"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_sensor_distributions.png",
+        "Hash":  "3FBB797AF5BA86314BE961C1E1F14454C5A8E816F6601C4ED42B3097B9E61D56"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_sensor_normalized_lifecycle_profiles.png",
+        "Hash":  "994E2204CBC28114A5A396AB8411F335F8423827CD3B1CD02DA76620CE7F9E2B"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase3_fd001_training_rul_distribution.png",
+        "Hash":  "FBF1F7BF8E66C69A7EA469BA1381F8413AB5541E4E443663F16A95C3839A4E44"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_base_feature_correlations.png",
+        "Hash":  "B2A0838227145CB98B7BBBC24469886AE677AD6FD2037EE279581A941C77B85D"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_feature_configuration_dimensions.png",
+        "Hash":  "A88BB0258A901C96043EE96B5DB125DA7C2C11A97C77BD11C1104EB9B0D6ADBB"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_operating_setting_distributions.png",
+        "Hash":  "FF143680AC55856E22C4C29D14DC28FBEAE50A253492F879E1DC69FEDEB155D9"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_setting_sensor_relationships.png",
+        "Hash":  "5D792AF760DE2F2AD957040370A49FA780388517D82A6B82463A04ABF6560900"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_temporal_feature_example.png",
+        "Hash":  "CE6EB005DEE4A7885C493E3E1CBF3A10C807CEC186510AEE5378B4369193774A"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase4_temporal_feature_warmup.png",
+        "Hash":  "830CCB96495AFFCA3142455119D116AD7BC4488A38A775362B2FE81D3F16A329"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_actual_vs_predicted.png",
+        "Hash":  "C3FE07A1608782C53426529CED6900D8C151429A46DF39BB43E287586D5A9D63"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_audit_engine_error_profiles.png",
+        "Hash":  "68842D11D4405CCCCFE310B7E59DA03EA76E94CB73D4698312DFD72DFE4C9A6A"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_engine_performance.png",
+        "Hash":  "41C953E912F474C887D052E08802C08F415CBD2BF27D9168DD395F0F23FB5D39"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_feature_configuration_comparison.png",
+        "Hash":  "7A3287C65089D43E8C188898CD6184E27C3CE8AF33C07F1E47DF58AD4C552EB2"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_model_comparison_mae.png",
+        "Hash":  "5537B625D07337A372AA9CD5FA14D867BDD7BF6D1C77136E4E8E71C7348EB9C8"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_model_comparison_rmse.png",
+        "Hash":  "32EF37BC9C34C97393DE840194BC0EDC4C39A4FA1774A6FC8AFC9EEB2C8CAC8B"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_residual_analysis.png",
+        "Hash":  "2385913D1D3D1D0014CE2D2AED032E8E09E93AE49C9637EBB254DA1C1F0473FB"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_target_comparison.png",
+        "Hash":  "422E78FE1F35B503B95C4D172111EA86AF36B446A7EF3B6FBA3FBE7AB8872F6C"
+    },
+    {
+        "path":  ".\\reports\\figures\\phase5_training_vs_inference_time.png",
+        "Hash":  "46317C24907BA2291FA13D99A5651DECA9A45DCE679201FD1BEFE1B1010B8F60"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a1_svr_convergence.md",
+        "Hash":  "B812BCD83794952CCC1D951BB093D85C757F69EFAFFD77838AF41809F344537B"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a1_svr_diagnostics.csv",
+        "Hash":  "6FF7560A7F95002A9107893AE5E7D985FB123E282D8E0765CC5A7BD3539F4F6E"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a2_engine_error_analysis.md",
+        "Hash":  "9F7EEE6DA57303467345F0C2EE92D56F0FF274F51B9C47E3A4D1C456C8E77742"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a2_worst_engines.csv",
+        "Hash":  "314FAF88A25B49A8A74E98F0D78BDF5A55C65FF9AB412E70505817271CC823D5"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a3_test_audit.md",
+        "Hash":  "223EA8DC613795450EF7FB6BDFF4C5C407C3FEA2469485BA15AE310AE7BC5BFB"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_a4_integrity_audit.md",
+        "Hash":  "9737AF7129D7AC9F29C8F7E7FAA70CF0012371B5A810A0A7FE48591A919CE7FF"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_audit_pytest_verbose.txt",
+        "Hash":  "E48DA0C168E808C8774E96968F5CE180D9D1B14BBD54DFC8C5AEB32CC97A70E6"
+    },
+    {
+        "path":  ".\\reports\\phase5_audit\\phase5_metric_recalculation.csv",
+        "Hash":  "49803FE6B955F02BB27E9C09754AD662867A4E43690E784BB5C567275A0ADC6C"
+    },
+    {
+        "path":  ".\\reports\\tables\\fd001_iqr_outlier_summary.csv",
+        "Hash":  "FF53843EDD335A7E6A01A4EFCB13560BCFEB41AF8E1EF51E07E6913BB196030E"
+    },
+    {
+        "path":  ".\\reports\\tables\\fd001_per_engine_sensor_trends.csv",
+        "Hash":  "60FBF7A2FE934312439FE57BF6818D7B0E1957C5353886413B7D4601A00EA7F4"
+    },
+    {
+        "path":  ".\\reports\\tables\\fd001_top_correlations.csv",
+        "Hash":  "93729B39434F7A79CF97C8D2BFA085F2796D1F31E35D959E85EC35A670600D06"
+    },
+    {
+        "path":  ".\\reports\\tables\\fd001_train_sensor_summary.csv",
+        "Hash":  "A479C3249B7B480C80F9D5EC4B83F105925E9801E7ABDE3214D603A120E6F31F"
+    },
+    {
+        "path":  ".\\reports\\tables\\fd001_train_sensor_variability.csv",
+        "Hash":  "16238082CBC6986F8E120921C0E2F135CF0DDAA75AFEA34C65200F71F8917927"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_constant_sensor_investigation.csv",
+        "Hash":  "91EF7D889F7892BE94F9D650AAE0771897F79286A266B7CB2EAB4275FF8FE1B0"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_iqr_engine_summary.csv",
+        "Hash":  "0F6BE51BF371F9BF3E5A7A8531381E0EE2A6AB74E86179D242AF4B8237557F9E"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_iqr_flagged_observations.csv",
+        "Hash":  "6CB103B5C164C03DE92DE6CAAF93D64B330565A69EB6233479A511804465A8FB"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_iqr_sensor_summary.csv",
+        "Hash":  "8F16AAF0E58B2DE42CB3E46007C801297360830C78BC6F057B10E1CFEC1BA3BA"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_iqr_stage_summary.csv",
+        "Hash":  "3E7E76AD904B993FAF514DF1A4FC87BC705330997A21C2AA10C5F4E42BEAAF25"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_per_engine_sensor_correlations.csv",
+        "Hash":  "CDC9436954A7E9C71A8F950EB9692196F1326FA498F7F73E8C2883DDA2CE0004"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_per_engine_stage_sensor_correlations.csv",
+        "Hash":  "6A5E3D10AE0F36E10A51A26EDFA2385C90FF59D6931EB1C20F5971C94E1EC937"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase21_pooled_stage_sensor_correlations.csv",
+        "Hash":  "DB1DD090E7E4BC5E230698CB0431E4C4B9D49290AE88F7D345B1040E8D6D1BFD"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_dataset_structure.csv",
+        "Hash":  "4EE34072024FB4ECEB48A6AE056CF3EFF1CD6F43A5CD3297E940707313C1D92E"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_engine_lifecycle.csv",
+        "Hash":  "6C493317967AEB1DE8DFBD1746F1834C846104495DE763EF5EBE57BF07EDD33F"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_engine_starting_rul.csv",
+        "Hash":  "D3BB154DB902CA59A9E29FF1FBBB10D9B3D15360BA02B1039DBD21E7F3E82447"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_normalized_lifecycle_profiles.csv",
+        "Hash":  "3FCD5B526498C7CE6B26E519E00741DFAC523DD53D3CF186252ED6975701FA80"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_operating_setting_statistics.csv",
+        "Hash":  "875AA725ECFB15EEAC5B959430D69C8CBC55BC72C44BC89F678F250A39F3920B"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_selected_per_engine_correlations.csv",
+        "Hash":  "5EA373DE73517EA30CB323002F6F3CB97F3204948D9BF01ED6D4BD60117F93C8"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_selected_per_engine_stage_correlations.csv",
+        "Hash":  "35A516C11A3709AB75EF602304E5F4F189201B44D314A36FE8FB9D60BB542272"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_sensor_correlation_matrix.csv",
+        "Hash":  "C83A15899EF397308C7457772E80BFE4D096DB082315B38B50CB1A45968F8852"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_sensor_cycle_trends_by_engine.csv",
+        "Hash":  "DEC1007D532AD54EA770050DC64BD1848C6B09150DCC74ACCECAFD0AED87181C"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_sensor_cycle_trend_summary.csv",
+        "Hash":  "E9056ED7EAFD54C59410840177C2CE1F82C094A3890CC4438F73ECA2E014E529"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_sensor_descriptive_statistics.csv",
+        "Hash":  "A502C93B3788E7BB592B3F67DB9134D79921BCD3A398889927A2570D6F944F37"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_sensor_rul_relationships.csv",
+        "Hash":  "C90E75210BAAA48C2B91FCD9D3CAD5C6D7CBEA1D7FF0E91411865F9F5FD4A1DA"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_top_sensor_correlations.csv",
+        "Hash":  "EB7E81D9C62A32C7B8C2B5CE4522DCF4276A38D710B54B0018181B312FDCAC5F"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase3_training_rul_summary.csv",
+        "Hash":  "81AC16E57C2B2A20E18F98EA2D5875526DCFACE586D98F8E9BD2E541F508986C"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_base_feature_correlation_matrix.csv",
+        "Hash":  "B007E6B2DC39F23DD1D89E20881A5E29591A90F5F3B3D1063E6F4210C5A957F1"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_base_feature_vif.csv",
+        "Hash":  "DE913D25B3B74C5A0BFD9A5F9DB6E6295D76482E778CF93247D1C9F70DD13F7A"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_feature_configurations.csv",
+        "Hash":  "F172AF451639A9AD92A86BDD4DF9747BB4005A846241D6E3143EC67E91ABAF43"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_feature_provenance.csv",
+        "Hash":  "4E74EDE45DC0BEB788EB0E59B1C062ECFB609CC57C83C57DCE06669354D78064"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_high_correlation_pairs.csv",
+        "Hash":  "12ED6C8A1332664186D9D684AE55A697BCD770E3F40E4300DD1DC44960F23988"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_operating_setting_summary.csv",
+        "Hash":  "2EE296320088D82DB3CB40994D39133F53D9754C9409B69AAF35994ECF717E0F"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_partition_check.csv",
+        "Hash":  "B563F7270C9E31C6942F4C4B9D707882C888785BAF58C3DDD765DD9F96DB1F9A"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_rul_target_summary.csv",
+        "Hash":  "AD3936FE5F8CD55B29AF5E41967B6011B5FD1CAC6973520272A4F48C9B5AB37E"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_sensor_quality.csv",
+        "Hash":  "A502C93B3788E7BB592B3F67DB9134D79921BCD3A398889927A2570D6F944F37"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_sensor_stability_by_engine.csv",
+        "Hash":  "2526658262F666A4BCB1B7A853496FACF212877EF2CAC4DC4AA3934C0A5B2B10"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_sensor_stability_summary.csv",
+        "Hash":  "754696B2BB67FFBE9B21920F2A0475A253F8F35B7FD429ED385300AB1D771195"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_setting_sensor_relationships.csv",
+        "Hash":  "56BD3B4840A76FF9689799B6E4CE610DD0E1516CD67F71709B0320F1C4C0DA66"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_temporal_feature_quality.csv",
+        "Hash":  "AA32E3269392C9D19B3747E5204F05B587A2E032EC8D7D029297B4874853B743"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_temporal_high_correlation_pairs.csv",
+        "Hash":  "CC0BAD27DC3607C8CDC3DA29C3800593E08B6F3B43C4344EEFF5A8BDB26B7771"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase4_temporal_missingness.csv",
+        "Hash":  "8DCB3F651F6D0979C10870EE31359345F8C4FF2D09A7F9F07010D769CD495481"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase5_engine_metrics.csv",
+        "Hash":  "6E87E1EE2B9BA547AE44BA3772D154A4F9F88207423D0375D7A36E81FB962FAF"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase5_experiment_results.csv",
+        "Hash":  "AB5E24A970E8C555599BA8BEC6C496A57EE442E142012FE44160EC64CAD36561"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase5_model_configurations.csv",
+        "Hash":  "D527FC90B0D3FB059437B794B9522BF0147E286543E3E6C0741A8B86C0AFD662"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase5_predictions.csv",
+        "Hash":  "02BF7C2A034987B6851011F00BE895B359650DFF0F978D2D81301FDDDF7ADC44"
+    },
+    {
+        "path":  ".\\reports\\tables\\phase5_startup_row_exclusions.csv",
+        "Hash":  "76F622EC9CD0EDB8BF21B51429FA5BC7A1C2949F6D8F62A6D5F644094309D3E1"
+    }
+]

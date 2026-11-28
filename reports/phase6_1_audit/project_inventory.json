@@ -1,0 +1,487 @@
+{
+  "audit_stage": "Stage 1 - Project Reconnaissance",
+  "project_root": "C:\\Users\\soora\\Desktop\\VANGUARD",
+  "environment": {
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu_count_logical": 12,
+    "ram_total_gb": 15.68,
+    "ram_available_gb": 5.12,
+    "packages": {
+      "sklearn": "1.9.1",
+      "xgboost": "3.2.0",
+      "lightgbm": "4.7.0",
+      "pandas": "3.1.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "git_status": [
+    "?? .gitignore",
+    "?? .phase6_historical_hashes_before.json",
+    "?? ARCHITECTURE.md",
+    "?? DEVELOPMENT_ROADMAP.md",
+    "?? PHASE_2_1_REPORT.md",
+    "?? PHASE_2_REPORT.md",
+    "?? PROJECT_REQUIREMENTS.md",
+    "?? README.md",
+    "?? RESEARCH_NOTES.md",
+    "?? data/",
+    "?? docs/",
+    "?? notebooks/",
+    "?? pyproject.toml",
+    "?? reports/",
+    "?? requirements.txt",
+    "?? scripts/",
+    "?? src/",
+    "?? tests/"
+  ],
+  "files": {
+    "phase6_source": [
+      {
+        "path": "src\\vanguard\\models\\phase6_advanced.py",
+        "size_bytes": 5421,
+        "sha256": "daa5ecf7d45a73932f59fe42e30dfd5ad4afc8f53296e1fa0499d2667c31745d",
+        "last_modified": "2026-11-04T15:15:33.396546"
+      },
+      {
+        "path": "src\\vanguard\\models\\phase6_data.py",
+        "size_bytes": 9859,
+        "sha256": "9ace31410c66ebacd4eafca057a5efeb6a7d7116ca4abb1eb70e2e49cc0afc5c",
+        "last_modified": "2026-11-04T15:19:14.880059"
+      },
+      {
+        "path": "src\\vanguard\\models\\phase6_experiment.py",
+        "size_bytes": 13057,
+        "sha256": "fc1eceb8392787a7e4c07bb3c3696b1cc1c334f58e3c23e9dc8194541cfb4dbe",
+        "last_modified": "2026-11-04T15:23:29.749879"
+      },
+      {
+        "path": "src\\vanguard\\models\\phase6_optimization.py",
+        "size_bytes": 10310,
+        "sha256": "47ccc05d3028186a6d2226810495fc882cd852986f6f0ff6cc5fd0f0c302590c",
+        "last_modified": "2026-11-04T15:16:42.229548"
+      },
+      {
+        "path": "src\\vanguard\\models\\phase6_reporting.py",
+        "size_bytes": 25065,
+        "sha256": "8afe3cb353d2d4f2b3a0dc941fece8da33a69eb9fd3f7262aec6886c9edcf06a",
+        "last_modified": "2026-11-04T15:35:05.269346"
+      },
+      {
+        "path": "src\\vanguard\\models\\phase6_workflow.py",
+        "size_bytes": 24203,
+        "sha256": "e68620971a143e8937db173634c0cc3ffd39f9a51379770e97ed4ae4169c0396",
+        "last_modified": "2026-11-05T14:15:15.001796"
+      }
+    ],
+    "phase6_scripts": [
+      {
+        "path": "scripts\\run_phase6.py",
+        "size_bytes": 929,
+        "sha256": "244897160ff4b57ffb9bb2251c8c6ee4d9899f13c9fccc164c92d81338720efd",
+        "last_modified": "2026-11-04T15:31:42.137691"
+      },
+      {
+        "path": "scripts\\verify_phase6.py",
+        "size_bytes": 13066,
+        "sha256": "1a652b75434d1f0d2aa0d8a1d665f64d98d2677fb3bc79bfc72b13aef2d527f1",
+        "last_modified": "2026-11-04T15:36:42.068413"
+      }
+    ],
+    "phase6_tests": [
+      {
+        "path": "tests\\test_phase6_models.py",
+        "size_bytes": 11320,
+        "sha256": "8ce1e4d2b54df26c93371da3833b83008edba184054a40c4908814025c040d7e",
+        "last_modified": "2026-11-04T15:33:35.467288"
+      }
+    ],
+    "phase6_notebooks": [
+      {
+        "path": "notebooks\\06_advanced_ml_modeling.ipynb",
+        "size_bytes": 106572,
+        "sha256": "c553a1c120b50209c06988c59819974f827fcd5ef7f58a2ded651a4d6a43b4d1",
+        "last_modified": "2026-11-05T14:16:18.711081"
+      }
+    ],
+    "phase6_tables": [
+      {
+        "path": "reports\\tables\\phase6_cv_fold_manifest.csv",
+        "size_bytes": 1963,
+        "sha256": "4e7b1d9368142d422138d4b10e41910e9d0310b799aabb6da68a9d8e7032cc49",
+        "last_modified": "2026-11-05T14:03:04.141479"
+      },
+      {
+        "path": "reports\\tables\\phase6_cv_results.csv",
+        "size_bytes": 111287,
+        "sha256": "d59f8ac955eba983324df214a11a71b00225417e3c763abcf9c9225b7d2af0b2",
+        "last_modified": "2026-11-05T14:03:04.139470"
+      },
+      {
+        "path": "reports\\tables\\phase6_engine_metrics.csv",
+        "size_bytes": 65412,
+        "sha256": "993cb6e82cd5bf021d9a959967886ae21b6275b39d82b946c274ac274e9b1d32",
+        "last_modified": "2026-11-05T14:01:00.572183"
+      },
+      {
+        "path": "reports\\tables\\phase6_experiment_results.csv",
+        "size_bytes": 89513,
+        "sha256": "9dd4d9c557ca07edd0890390f43f6d9d31ed997ebb925129f9b7ebd7f4e06881",
+        "last_modified": "2026-11-05T14:01:00.554615"
+      },
+      {
+        "path": "reports\\tables\\phase6_feature_configurations.csv",
+        "size_bytes": 17480,
+        "sha256": "4b151cc213c00f5644917bcdb3248736691b6d65e9157d5170a200f934588460",
+        "last_modified": "2026-11-05T14:01:02.824439"
+      },
+      {
+        "path": "reports\\tables\\phase6_feature_provenance.csv",
+        "size_bytes": 95847,
+        "sha256": "273391c235cf74de5a2b45877b728ccdd1e9dd2c6f69e5e4c0de7c030e6d6e50",
+        "last_modified": "2026-11-05T14:01:02.812958"
+      },
+      {
+        "path": "reports\\tables\\phase6_hyperparameters.csv",
+        "size_bytes": 35945,
+        "sha256": "d20c7f4e01a9065c4959310c3c0ecf876d95f008b650f22ad65eddd9ff6785b1",
+        "last_modified": "2026-11-05T14:14:43.776487"
+      },
+      {
+        "path": "reports\\tables\\phase6_missing_strategy_cv.csv",
+        "size_bytes": 1191,
+        "sha256": "855ecbc0ebd41f31a5c242cb42c196501d148a148003de830891432d8fce0e31",
+        "last_modified": "2026-11-05T13:51:30.789342"
+      },
+      {
+        "path": "reports\\tables\\phase6_optimization_history.csv",
+        "size_bytes": 28122,
+        "sha256": "7a242c8373ba8c06403b916f78a7a18160cbbbe4d53f32ddea31ab9aa60039a6",
+        "last_modified": "2026-11-05T14:03:04.131590"
+      },
+      {
+        "path": "reports\\tables\\phase6_predictions.csv",
+        "size_bytes": 11536012,
+        "sha256": "5d361c74e8fc78b7aae39b4a471eab5f1b9501206a7085172206806bac18f2ae",
+        "last_modified": "2026-11-05T14:01:02.701208"
+      }
+    ],
+    "phase6_figures": [
+      {
+        "path": "reports\\figures\\phase6_actual_vs_predicted.png",
+        "size_bytes": 617299,
+        "sha256": "b4a83dec507fd9895242b24d929d01c87a26ba36946aeabb4194d61d3cf2c92c",
+        "last_modified": "2026-11-05T14:16:16.605557"
+      },
+      {
+        "path": "reports\\figures\\phase6_cv_fold_performance.png",
+        "size_bytes": 47042,
+        "sha256": "1e2a577f81052cf90c050002d788493f6c5bbb3f96e038fdfa022cd5471abe85",
+        "last_modified": "2026-11-05T14:16:17.725872"
+      },
+      {
+        "path": "reports\\figures\\phase6_engine84_profile.png",
+        "size_bytes": 211176,
+        "sha256": "0013a57de13ea17eb95f6990066cf82f47d318a5ac95653d65b8ab84c95c8a57",
+        "last_modified": "2026-11-05T14:16:17.375769"
+      },
+      {
+        "path": "reports\\figures\\phase6_engine_performance.png",
+        "size_bytes": 177784,
+        "sha256": "9f2d1e18f88964271b4583ad12428bcce414a817ff8e1b3169531e1999d1d8c7",
+        "last_modified": "2026-11-05T14:16:17.058177"
+      },
+      {
+        "path": "reports\\figures\\phase6_feature_configuration_comparison.png",
+        "size_bytes": 58869,
+        "sha256": "4345aa1ae569a7c7a2a47477ab6c2c84981d97e35c8795ca9812e7b79dd7d07f",
+        "last_modified": "2026-11-05T14:16:16.276675"
+      },
+      {
+        "path": "reports\\figures\\phase6_model_comparison.png",
+        "size_bytes": 45874,
+        "sha256": "aead97d060c4173eb50b97c646866643d4d4f171f7a80907009b47de954f1b57",
+        "last_modified": "2026-11-05T14:16:16.083281"
+      },
+      {
+        "path": "reports\\figures\\phase6_optimization_history.png",
+        "size_bytes": 132614,
+        "sha256": "fc29193f11f429eb873fe757a16422387f80ccf80ea5233518865fe19e7a39bf",
+        "last_modified": "2026-11-05T14:16:17.573809"
+      },
+      {
+        "path": "reports\\figures\\phase6_phase5_vs_phase6_mae.png",
+        "size_bytes": 66563,
+        "sha256": "82b32681cb813dba5d64a6836e4d1929691db375a6f9b264900fc8794402677f",
+        "last_modified": "2026-11-05T14:16:15.920954"
+      },
+      {
+        "path": "reports\\figures\\phase6_phase5_vs_phase6_rmse.png",
+        "size_bytes": 69940,
+        "sha256": "c8d4ae2c3825e8a76a6d718f84a6c6d4deb3a31e80aa978fbd029f3bdf94b37d",
+        "last_modified": "2026-11-05T14:16:15.697776"
+      },
+      {
+        "path": "reports\\figures\\phase6_residual_analysis.png",
+        "size_bytes": 49191,
+        "sha256": "8e9b36deea8a70dfdad6965530b5f0c75bc0394bb1b78373d673ab5c5a140d9e",
+        "last_modified": "2026-11-05T14:16:16.804209"
+      },
+      {
+        "path": "reports\\figures\\phase6_training_vs_inference_time.png",
+        "size_bytes": 93930,
+        "sha256": "daf3d6b31db43d31bfb26b1dbed62e55be3e7f5ade5acf6c25e2b91d6fe89bca",
+        "last_modified": "2026-11-05T14:16:18.051967"
+      }
+    ],
+    "phase6_reports": [
+      {
+        "path": "reports\\phase6_advanced_ml_report.md",
+        "size_bytes": 18300,
+        "sha256": "ccbd48eda50aade2a8c07c06612e179692c5141efa98d727dee7ed15317c9dd0",
+        "last_modified": "2026-11-05T14:16:18.089536"
+      },
+      {
+        "path": "reports\\phase6_execution_manifest.json",
+        "size_bytes": 671,
+        "sha256": "7bb29085ed9bba10054d7d2d4777afde358a03098995762f6b3c604042a0dc32",
+        "last_modified": "2026-11-05T14:01:02.909228"
+      },
+      {
+        "path": "reports\\phase6_verification.json",
+        "size_bytes": 9492,
+        "sha256": "d7101eaa5fb000380370197208f7cf0bff6953e8cff0e6d093063490886f8ca2",
+        "last_modified": "2026-11-05T14:16:45.497707"
+      }
+    ],
+    "data_files": [
+      {
+        "path": "data\\README.md",
+        "size_bytes": 601,
+        "sha256": "c951d4d31cdb0c95c2a47aca216abd02d30bc0a5d846929085e6e4e68a940af4",
+        "last_modified": "2026-11-03T15:04:55.303551"
+      },
+      {
+        "path": "data\\interim\\split_report.json",
+        "size_bytes": 1304,
+        "sha256": "2a00b2f6cb0fab25a2969bddacd5dad88f97a50a1f28bf36a4da65da52961414",
+        "last_modified": "2026-11-03T16:00:35.558183"
+      },
+      {
+        "path": "data\\interim\\test_FD001_labeled.csv",
+        "size_bytes": 2264857,
+        "sha256": "741d93f74d7fab896ce4e49a011b6c6cea98e7c42ee1b50a661c97696d47feb7",
+        "last_modified": "2026-11-03T16:00:35.048952"
+      },
+      {
+        "path": "data\\interim\\train_labeled.csv",
+        "size_bytes": 2857797,
+        "sha256": "c56ed50af4203aeb3f5e267934ceffcbfa4e8c71888dc63523865d68c8d6b7a7",
+        "last_modified": "2026-11-03T16:00:34.198517"
+      },
+      {
+        "path": "data\\interim\\validation_labeled.csv",
+        "size_bytes": 702305,
+        "sha256": "af6bc3d063d1c240430d84c4be6817b435505e5b8ede0b366bf8fb37012ef2d7",
+        "last_modified": "2026-11-03T16:00:34.773482"
+      },
+      {
+        "path": "data\\processed\\manifest.json",
+        "size_bytes": 1916,
+        "sha256": "e83a0741298fce1ac2f8b1cdd668cc1ad2060ffb835fc4636c9a15b16788cac5",
+        "last_modified": "2026-11-03T16:00:36.070184"
+      },
+      {
+        "path": "data\\processed\\scaler_metadata.json",
+        "size_bytes": 6846,
+        "sha256": "d8ec727a6349a4d7278c2406c4aca92ec29d458b3393b26115bbeffa62fe2543",
+        "last_modified": "2026-11-03T16:00:35.562185"
+      },
+      {
+        "path": "data\\processed\\split_report.md",
+        "size_bytes": 916,
+        "sha256": "c8d378d564ba7b6a021af923b27e51f6becfb5346972b431b305c8ee28d1462a",
+        "last_modified": "2026-11-03T16:00:35.559215"
+      },
+      {
+        "path": "data\\processed\\test_FD001_minmax_scaled.csv",
+        "size_bytes": 4519117,
+        "sha256": "67333880ab319479bef3065c42114a6e43f38e022ea3fcc009f4c50a0ba9bcb5",
+        "last_modified": "2026-11-03T16:00:35.557181"
+      },
+      {
+        "path": "data\\processed\\test_FD001_standard_scaled.csv",
+        "size_bytes": 5717396,
+        "sha256": "c42ae669baf00a8f5cb8566d5725ee08e4cbdf5abac5e3d0613dd9d1f028fca5",
+        "last_modified": "2026-11-03T16:00:35.358135"
+      },
+      {
+        "path": "data\\processed\\train_minmax_scaled.csv",
+        "size_bytes": 5700525,
+        "sha256": "9625f61c7223426879e23c736078bc72bc025cf56fec4ab2470df72bdbe8c784",
+        "last_modified": "2026-11-03T16:00:34.731481"
+      },
+      {
+        "path": "data\\processed\\train_standard_scaled.csv",
+        "size_bytes": 7202019,
+        "sha256": "66b0b74fbd59b23bfed3562d1e883d7679be7bb3d17cafa11ff04da0ccf66b6a",
+        "last_modified": "2026-11-03T16:00:34.494243"
+      },
+      {
+        "path": "data\\processed\\validation_minmax_scaled.csv",
+        "size_bytes": 1402018,
+        "sha256": "0424682136cf8df5b86205df6bc0902060299da889951ef7a1c61d6772abbf11",
+        "last_modified": "2026-11-03T16:00:34.911505"
+      },
+      {
+        "path": "data\\processed\\validation_standard_scaled.csv",
+        "size_bytes": 1768518,
+        "sha256": "3bc3284fa11c03861119c03ceb42351e1f0c4e78668b10df0006bc4230cec97d",
+        "last_modified": "2026-11-03T16:00:34.847888"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\CMAPSSData.zip",
+        "size_bytes": 12429152,
+        "sha256": "c9c5dec12a945a82e8bb4446589d7fb3cc057b5e5d81fa1a12e25ee9912ad3b2",
+        "last_modified": "2026-11-03T14:54:20.066106"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\manifest.json",
+        "size_bytes": 1093,
+        "sha256": "a49fb2d7ca8a400417d69e5d5dc2f4e04172b044db2c1e66d62e3fe9009e51bf",
+        "last_modified": "2026-11-03T14:59:10.484678"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\NASA_readme.txt",
+        "size_bytes": 2442,
+        "sha256": "4f5270554b775c67e73aff383c5436fd329d6e4cc3d3a116913276fae511269b",
+        "last_modified": "2026-11-03T14:59:10.470639"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\RUL_FD001.txt",
+        "size_bytes": 429,
+        "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca",
+        "last_modified": "2026-11-03T14:59:10.468533"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\test_FD001.txt",
+        "size_bytes": 2228855,
+        "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+        "last_modified": "2026-11-03T14:59:10.468016"
+      },
+      {
+        "path": "data\\raw\\CMAPSS\\train_FD001.txt",
+        "size_bytes": 3515356,
+        "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+        "last_modified": "2026-11-03T14:59:10.466511"
+      }
+    ],
+    "phase5_reference_tables": [
+      {
+        "path": "reports\\tables\\phase5_engine_metrics.csv",
+        "size_bytes": 181616,
+        "sha256": "6e87e1ee2b9ba547ae44ba3772d154a4f9f88207423d0375d7a36e81fb962faf",
+        "last_modified": "2026-11-04T13:47:58.921628"
+      },
+      {
+        "path": "reports\\tables\\phase5_experiment_results.csv",
+        "size_bytes": 157010,
+        "sha256": "ab5e24a970e8c555599ba8bec6c496a57ee442e142012fe44160ec64cad36561",
+        "last_modified": "2026-11-04T13:47:58.921628"
+      },
+      {
+        "path": "reports\\tables\\phase5_model_configurations.csv",
+        "size_bytes": 1300,
+        "sha256": "d527fc90b0d3fb059437b794b9522bf0147e286543e3e6c0741a8b86c0afd662",
+        "last_modified": "2026-11-04T13:47:58.921628"
+      },
+      {
+        "path": "reports\\tables\\phase5_predictions.csv",
+        "size_bytes": 32554511,
+        "sha256": "02bf7c2a034987b6851011f00be895b359650dff0f978d2d81301fdddf7adc44",
+        "last_modified": "2026-11-04T13:47:59.791541"
+      },
+      {
+        "path": "reports\\tables\\phase5_startup_row_exclusions.csv",
+        "size_bytes": 46419,
+        "sha256": "76f622ec9cd0edb8bf21b51429fa5bc7a1c2949f6d8f62a6d5f644094309d3e1",
+        "last_modified": "2026-11-04T13:47:59.794438"
+      }
+    ],
+    "all_tests": [
+      {
+        "path": "tests\\test_feature_engineering.py",
+        "size_bytes": 8618,
+        "sha256": "c9c1a6370504a440dfb541b580cc0ca1002b1825575342f6aa69524f199e9256",
+        "last_modified": "2026-11-03T23:15:23.775630"
+      },
+      {
+        "path": "tests\\test_loader.py",
+        "size_bytes": 1455,
+        "sha256": "a40a60236afc65a25a5417de31313b91be723c0c4e389d7b395391826e836955",
+        "last_modified": "2026-11-03T14:58:20.617568"
+      },
+      {
+        "path": "tests\\test_phase21_analysis.py",
+        "size_bytes": 2294,
+        "sha256": "fca1bfbbd8246c3768a5809139e3b477362e5e34227eefe7abda91bb830cf440",
+        "last_modified": "2026-11-03T15:41:17.649941"
+      },
+      {
+        "path": "tests\\test_phase5_models.py",
+        "size_bytes": 12866,
+        "sha256": "fd72a579e62da632becfad3bd076f7ef68d3a179525a2ea0acd67d52c9459b78",
+        "last_modified": "2026-11-04T13:13:19.045858"
+      },
+      {
+        "path": "tests\\test_phase6_models.py",
+        "size_bytes": 11320,
+        "sha256": "8ce1e4d2b54df26c93371da3833b83008edba184054a40c4908814025c040d7e",
+        "last_modified": "2026-11-04T15:33:35.467288"
+      },
+      {
+        "path": "tests\\test_preprocessing.py",
+        "size_bytes": 5472,
+        "sha256": "4ea77d5113720bdd2cb0a8bebbd504d4078cc17322d76b7e2c751b6b87c64f39",
+        "last_modified": "2026-11-03T16:03:38.764808"
+      },
+      {
+        "path": "tests\\test_processed_integrity.py",
+        "size_bytes": 3254,
+        "sha256": "ea4477f0ba0982695e3946b758ffcaa34d689461efc7b691e87948d7ecdb1f1c",
+        "last_modified": "2026-11-03T15:44:21.637944"
+      },
+      {
+        "path": "tests\\test_rul.py",
+        "size_bytes": 1311,
+        "sha256": "fab6bd6225658870706ba1fda92c68b608d9a12e17c94b8eabee06c31fa14cde",
+        "last_modified": "2026-11-03T14:58:20.633803"
+      },
+      {
+        "path": "tests\\test_sequences.py",
+        "size_bytes": 2597,
+        "sha256": "514dcba9da1403d96fab348d86dda8beeab3e8542dd703f3c05bed44df9364fc",
+        "last_modified": "2026-11-03T15:41:17.653941"
+      },
+      {
+        "path": "tests\\test_validation.py",
+        "size_bytes": 1910,
+        "sha256": "5e2a6631140352ea7d80bae5ec35cb85bfc8eb5e3ed8eb5e62bbf9a776cb7af6",
+        "last_modified": "2026-11-03T14:58:20.623332"
+      }
+    ]
+  },
+  "summary_counts": {
+    "phase6_source": 6,
+    "phase6_scripts": 2,
+    "phase6_tests": 1,
+    "phase6_notebooks": 1,
+    "phase6_tables": 10,
+    "phase6_figures": 11,
+    "phase6_reports": 3,
+    "data_files": 20,
+    "phase5_reference_tables": 5,
+    "all_tests": 10,
+    "total_tracked_files": 69
+  }
+}

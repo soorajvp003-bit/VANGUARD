@@ -1,0 +1,62 @@
+{
+  "normality_tests": {
+    "test_terminal_shapiro_w": 0.9621135266908737,
+    "test_terminal_shapiro_p": 0.005705380242558153,
+    "test_terminal_dagostino_k2": 5.062964086947149,
+    "test_terminal_dagostino_p": 0.07954104959521115,
+    "validation_trajectory_shapiro_w": 0.9694318612896647,
+    "validation_trajectory_shapiro_p": 1.3069220200578464e-28,
+    "validation_trajectory_dagostino_k2": 192.51249268983116,
+    "validation_trajectory_dagostino_p": 1.571966779003587e-42,
+    "validation_terminal_shapiro_w": 0.7422729162904776,
+    "validation_terminal_shapiro_p": 0.0001339767872186482
+  },
+  "heteroscedasticity_tests": {
+    "breusch_pagan_predicted_rul": {
+      "lm_statistic": 30.890980024337477,
+      "lm_pvalue": 2.7293738158462588e-08,
+      "f_statistic": 43.804933761919536,
+      "f_pvalue": 1.9420968166983243e-09,
+      "degrees_of_freedom": 1,
+      "sample_size": 100
+    },
+    "breusch_pagan_cycle_depth": {
+      "lm_statistic": 10.561978167432812,
+      "lm_pvalue": 0.0011543759231141815,
+      "f_statistic": 11.573085352291557,
+      "f_pvalue": 0.0009699692196526444,
+      "degrees_of_freedom": 1,
+      "sample_size": 100
+    },
+    "breusch_pagan_bivariate": {
+      "lm_statistic": 31.392164109044025,
+      "lm_pvalue": 1.525029259541455e-07,
+      "f_statistic": 22.19163364529527,
+      "f_pvalue": 1.1591121173992747e-08,
+      "degrees_of_freedom": 2,
+      "sample_size": 100
+    },
+    "white_test_predicted_rul": {
+      "white_lm_statistic": 47.49270701992131,
+      "white_lm_pvalue": 4.86507500951916e-11,
+      "white_f_statistic": 43.86812116442649,
+      "white_f_pvalue": 2.6978419498391304e-14,
+      "degrees_of_freedom": 2
+    },
+    "spearman_abs_error_vs_predicted_rul": {
+      "correlation": 0.6876687668766877,
+      "pvalue": 2.731196890098971e-15
+    },
+    "spearman_abs_error_vs_actual_rul": {
+      "correlation": 0.431645916336315,
+      "pvalue": 7.329867211914005e-06
+    }
+  },
+  "early_vs_late_life_ratio": {
+    "mae_early_life_gt_100": 26.34972727272727,
+    "mae_late_life_le_50": 6.8895757575757575,
+    "ratio_early_to_late": 3.824579074227203,
+    "criterion_threshold": 3.0,
+    "criterion_satisfied": true
+  }
+}

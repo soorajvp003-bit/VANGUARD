@@ -1,0 +1,5 @@
+partition,rows,engines,columns,feature_columns,sensors,missing_cells,duplicate_engine_cycle_keys,trajectory_min_cycles,trajectory_median_cycles,trajectory_max_cycles
+NASA training file,20631,100,26,24,21,0,0,128,199.0,362
+Analysis training partition,16561,80,26,24,21,0,0,128,199.0,362
+Validation partition,4070,20,26,24,21,0,0,135,193.5,269
+Official test trajectories,13096,100,26,24,21,0,0,31,133.5,303

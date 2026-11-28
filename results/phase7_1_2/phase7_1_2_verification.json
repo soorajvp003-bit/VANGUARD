@@ -1,0 +1,86 @@
+{
+  "audit_phase": "Phase 7.1.2 - Methodological Closure and Final Research Certification",
+  "overall_verdict": "PASS",
+  "certification_status": "CERTIFIED",
+  "timestamp": "2026-11-05T18:36:00+05:30",
+  "total_checks": 8,
+  "passed_checks": 8,
+  "failed_checks": 0,
+  "checks": [
+    {
+      "check_name": "permutation_importance_provenance",
+      "status": "PASS",
+      "model_provenance": "Model A fitted on 80 development engines (16,561 rows); 20 validation engines (4,070 rows) strictly held out",
+      "in_sample_clarification": "Phase 7.1 Model B classified as in-sample diagnostic baseline; Phase 7.1.2 Model A certified as genuine held-out validation",
+      "top_feature_heldout_row": "sensor_21__rolling_mean__w10 (+1.777 cycles RMSE increase)",
+      "top_feature_heldout_block": "sensor_21__rolling_mean__w10 (+2.083 cycles RMSE increase)",
+      "evidence": "results/phase7_1_2/heldout_validation_permutation_importance.csv"
+    },
+    {
+      "check_name": "evaluation_comparability_decoupling",
+      "status": "PASS",
+      "validation_endpoint_definition": "Run-to-failure endpoint diagnostics (N=20 engines, y=0, RMSE=6.144, MAE=5.586)",
+      "test_endpoint_definition": "Censored terminal RUL evaluation (N=100 engines, y in [7, 145], RMSE=29.091, MAE=21.054)",
+      "resolution": "Direct like-for-like claim removed; evaluations recognized as distinct operational regimes",
+      "evidence": "reports/phase7_1_2/phase7_1_2_evaluation_comparability.md"
+    },
+    {
+      "check_name": "r2_counterfactual_interpretation",
+      "status": "PASS",
+      "validation_target_variance_ddof0": 4310.172722,
+      "test_target_variance_ddof0": 1726.8696,
+      "counterfactual_r2_value": 0.80365,
+      "resolution": "0.8036 classified purely as an illustrative mathematical calculation; mono-causal variance claims removed",
+      "evidence": "results/phase7_1_2/metric_reconciliation.csv"
+    },
+    {
+      "check_name": "late_life_mae_reconciliation",
+      "status": "PASS",
+      "prior_narrative_claim": 12.3,
+      "prior_narrative_source": "Unverified manual transcription error in Phase 7 report narrative (confused with +12.21 residual median or raw F1 baseline)",
+      "certified_late_life_mae": 6.889642,
+      "certified_late_life_median_ae": 3.869118,
+      "certified_late_life_engine_count": 33,
+      "resolution": "12.3 narrative claim formally superseded by certified 6.890 cycles MAE",
+      "evidence": "results/phase7_1_2/stage_wise_metrics.csv"
+    },
+    {
+      "check_name": "variance_convention_reconciliation",
+      "status": "PASS",
+      "test_target_var_ddof0": 1726.8696,
+      "test_target_var_ddof1": 1744.312727,
+      "test_error_std_ddof0_population": 24.426839,
+      "test_error_std_ddof1_sample": 24.549897,
+      "resolution": "Degrees of freedom explicitly documented; scikit-learn uses ddof=0 for R2 computation",
+      "evidence": "results/phase7_1_2/metric_reconciliation.csv"
+    },
+    {
+      "check_name": "shap_interpretation_verification",
+      "status": "PASS",
+      "model_artifact": "models/phase7/final_xgboost_pipeline.joblib",
+      "additivity_max_diff": 0.00022888,
+      "base_expected_value": 107.8298,
+      "resolution": "Local additivity certified; feature-SHAP correlations classified as statistical associations, avoiding causal claims",
+      "evidence": "reports/phase7_1/shap_audit.md"
+    },
+    {
+      "check_name": "test_metrics_reproducibility",
+      "status": "PASS",
+      "certified_rmse": 29.091304,
+      "certified_mae": 21.054112,
+      "certified_median_ae": 13.437641,
+      "certified_r2": 0.50992,
+      "certified_nasa_score": 13164.895697,
+      "discrepancy_vs_reference": 0.0,
+      "evidence": "Exact unrounded pipeline inference on official test data"
+    },
+    {
+      "check_name": "protected_artifact_preservation",
+      "status": "PASS",
+      "protected_file_count": 38,
+      "mismatches": 0,
+      "integrity_percentage": 100.0,
+      "evidence": "reports/phase7_1_2/preservation_manifest_phase7_1_2.csv"
+    }
+  ]
+}

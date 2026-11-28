@@ -1,0 +1,144 @@
+{
+  "phase": "8.5",
+  "status": "EXECUTED",
+  "master_seed": 42,
+  "bootstrap_iterations": 2000,
+  "bootstrap_seed_schedule": [
+    42001,
+    42002,
+    42003,
+    42004,
+    42005,
+    42006,
+    42007,
+    42008,
+    42009,
+    42010
+  ],
+  "validation_engine_ids_verified": [
+    1,
+    5,
+    11,
+    13,
+    19,
+    23,
+    31,
+    32,
+    34,
+    40,
+    45,
+    46,
+    54,
+    71,
+    74,
+    77,
+    78,
+    81,
+    84,
+    91
+  ],
+  "champion_training_population_note": "Final champion trained on all 100 train engines; validation cohort is not independent for this champion.",
+  "prediction_sealed_before_test_labels": true,
+  "sealed_prediction_artifact": "results/phase8/phase8_5_sealed_test_predictions.csv",
+  "sealed_prediction_sha256": "f3d386967df331b2eed391854d71009894d22eebe4b6f432035b05776f31eadb",
+  "terminal_count": 100,
+  "trajectory_count": 13096,
+  "terminal_stage_counts": [
+    7,
+    18,
+    8,
+    34,
+    33
+  ],
+  "trajectory_stage_counts": [
+    17,
+    315,
+    554,
+    2308,
+    9902
+  ],
+  "criteria": {
+    "CRIT-8.5.1": false,
+    "CRIT-8.5.2": true,
+    "CRIT-8.5.3": true,
+    "RQ5_H5_MAE_progression": false,
+    "EXT-8.5.2_stage1_width_less_than_stage5": true
+  },
+  "phase7_late_life_reference": {
+    "population": "official test terminal snapshots with actual RUL <= 50",
+    "mae": 6.889642108570445,
+    "rmse": 10.719737117394253,
+    "reference_mae": 6.8896,
+    "reference_rmse": 10.7196
+  },
+  "spearman_stage_medae_rho": 0.7999999999999999,
+  "spearman_stage_medae_pvalue": 0.10408803866182788,
+  "jonckheere_terpstra_abs_error_increasing": {
+    "statistic": 2581.0,
+    "pvalue": 9.999000099990002e-05,
+    "permutations": 10000
+  },
+  "mae_by_stage": {
+    "Stage 1: Terminal Imminent": 2.3389201845441545,
+    "Stage 2: Late Critical": 8.126414404975044,
+    "Stage 3: Mid-Late Advisory": 8.088786125183105,
+    "Stage 4: Mid-Life Operational": 29.662153356215534,
+    "Stage 5: Early-Life Healthy": 26.349689599239465
+  },
+  "protected_artifact_integrity_passed": true,
+  "protected_files_before": {
+    "models/phase7/final_xgboost_pipeline.joblib": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/models/phase7/final_xgboost_pipeline.joblib",
+      "size_bytes": 2163564,
+      "sha256": "9a440c6c5c54cb1c9471368869166c0f037b8e121f54fc5551bb60eaa2a1a6ce"
+    },
+    "models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib",
+      "size_bytes": 65710,
+      "sha256": "d9ed1aa5e07209da642cf1e626dc11a30cf51411f9c0d1dfc4c562b5b98b7709"
+    },
+    "data/raw/CMAPSS/train_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/train_FD001.txt",
+      "size_bytes": 3515356,
+      "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+    },
+    "data/raw/CMAPSS/test_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/test_FD001.txt",
+      "size_bytes": 2228855,
+      "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851"
+    },
+    "data/raw/CMAPSS/RUL_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/RUL_FD001.txt",
+      "size_bytes": 429,
+      "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+    }
+  },
+  "protected_files_after": {
+    "models/phase7/final_xgboost_pipeline.joblib": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/models/phase7/final_xgboost_pipeline.joblib",
+      "size_bytes": 2163564,
+      "sha256": "9a440c6c5c54cb1c9471368869166c0f037b8e121f54fc5551bb60eaa2a1a6ce"
+    },
+    "models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib",
+      "size_bytes": 65710,
+      "sha256": "d9ed1aa5e07209da642cf1e626dc11a30cf51411f9c0d1dfc4c562b5b98b7709"
+    },
+    "data/raw/CMAPSS/train_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/train_FD001.txt",
+      "size_bytes": 3515356,
+      "sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8"
+    },
+    "data/raw/CMAPSS/test_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/test_FD001.txt",
+      "size_bytes": 2228855,
+      "sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851"
+    },
+    "data/raw/CMAPSS/RUL_FD001.txt": {
+      "path": "/mnt/data/vanguard_phase85_review/VANGUARD/data/raw/CMAPSS/RUL_FD001.txt",
+      "size_bytes": 429,
+      "sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+    }
+  },
+  "phase8_4_validation_discrepancy": "Not corrected or overwritten in Phase 8.5; historical Phase 8.4 validation claims remain qualified."
+}

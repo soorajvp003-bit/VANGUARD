@@ -1,0 +1,19 @@
+phase,model_name,feature_configuration,target_type,predictor_count,validation_rmse,validation_mae,validation_r2,mean_engine_rmse,median_engine_rmse,worst_engine_rmse,best_engine_rmse,training_duration_seconds,inference_duration_seconds,model_size_bytes,delta_rmse_vs_p5_baseline_rf,pct_error_reduction_vs_p5_rf
+Phase 5,linear_regression,full_sensors_21,RUL,24,38.1325,30.1113,0.6626,35.3782,35.4636,69.4802,19.4868,0.06,0.0041,0,2.8738,-8.15
+Phase 5,ridge,full_sensors_21,RUL,24,38.1325,30.1113,0.6626,35.3782,35.4636,69.4805,19.4867,0.0286,0.0026,0,2.8738,-8.15
+Phase 5,random_forest,full_sensors_21,RUL,24,35.2587,25.7716,0.7116,32.4022,33.2935,60.2192,14.4975,5.0416,0.1148,0,0.0,0.0
+Phase 5,svr,full_sensors_21,RUL,24,35.2433,25.3725,0.7118,31.5946,31.6421,65.0509,13.0146,6.5914,3.5854,0,-0.0154,0.04
+Phase 5,random_forest,temporal_means_and_slopes,RUL,150,32.5696,22.4984,0.7539,29.1571,24.4122,51.4762,12.4255,49.7782,0.1742,0,-2.6892,7.63
+Phase 5,random_forest,temporal_expanded,RUL,360,32.6102,23.3126,0.7533,29.4697,27.5079,50.4079,14.5553,112.6999,0.1588,0,-2.6485,7.51
+Phase 5,random_forest,full_sensors_21,RUL_capped,24,17.1063,12.4511,0.8318,16.4557,15.9927,25.5863,7.2168,5.2442,0.1189,0,,
+Phase 5,random_forest,temporal_means_and_slopes,RUL_capped,150,14.0892,9.8748,0.8859,13.5954,13.1551,21.8355,5.1611,53.1747,0.1194,0,,
+Phase 6,xgboost,F1_raw,RUL,24,35.154,25.9495,0.7133,32.0369,33.4139,62.0281,14.7613,2.7915,0.055,774526,-0.1048,0.3
+Phase 6,lightgbm,F1_raw,RUL,24,35.1462,26.0324,0.7134,32.0289,33.6405,61.5271,14.3373,1.8755,0.1811,886946,-0.1126,0.32
+Phase 6,xgboost,F2_temporal_means_slopes,RUL,150,30.3106,21.5382,0.7868,27.6768,23.5948,51.3094,13.0912,62.6074,0.1256,2108583,-4.9482,14.03
+Phase 6,lightgbm,F2_temporal_means_slopes,RUL,150,31.2436,22.2147,0.7735,28.6889,23.7528,52.2175,15.212,9.3619,0.2919,655812,-4.0152,11.39
+Phase 6,xgboost,F3_full_temporal,RUL,360,31.1026,22.4088,0.7756,28.4114,26.0371,50.1616,12.4935,128.025,0.2038,2186699,-4.1562,11.79
+Phase 6,lightgbm,F3_full_temporal,RUL,360,31.1509,22.5876,0.7749,28.4888,26.1992,47.1818,15.699,53.7419,0.6523,2095921,-4.1078,11.65
+Phase 6,xgboost,F1_constants_removed,RUL,17,35.1795,25.9382,0.7129,32.0199,33.2954,62.4086,14.4869,2.6574,0.0554,774612,-0.0792,0.22
+Phase 6,xgboost,F1_without_settings,RUL,21,35.1405,25.9008,0.7135,31.9956,33.3407,62.0747,14.3985,2.8326,0.0526,775137,-0.1183,0.34
+Phase 6,xgboost,F2_temporal_means_slopes,RUL_capped,150,13.2869,9.3024,0.8986,13.0096,11.9636,20.9301,6.7229,67.1209,0.1509,2180601,,
+Phase 6,lightgbm,F2_temporal_means_slopes,RUL_capped,150,13.6372,9.7939,0.8931,13.4237,12.3528,20.4764,8.0544,9.9213,0.2934,679076,,

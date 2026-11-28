@@ -1,0 +1,33 @@
+{
+  "subphase": "Phase 8.1: Uncertainty Quantification",
+  "gate_status": "PASSED",
+  "gate_criteria": {
+    "CRIT-8.1.1 (Normality Rejected, p < 0.05)": {
+      "metric": "Shapiro-Wilk p-value",
+      "observed": 0.005705380242558153,
+      "passed": true
+    },
+    "CRIT-8.1.2 (Heteroscedasticity Confirmed, p < 0.01)": {
+      "metric": "Breusch-Pagan p-value",
+      "observed": 2.7293738158462588e-08,
+      "passed": true
+    },
+    "CRIT-8.1.3 (Early/Late MAE Ratio >= 3.0)": {
+      "metric": "MAE(y > 100) / MAE(y <= 50)",
+      "observed": 3.824579074227203,
+      "passed": true
+    },
+    "CRIT-8.1.4 (Complete Distribution Statistics Tabulated)": {
+      "metric": "Null / NaN count in distributions",
+      "observed": 0,
+      "passed": true
+    }
+  },
+  "artifacts_generated": [
+    "results\\phase8\\phase8_1_residual_distributions.csv",
+    "results\\phase8\\phase8_1_heteroscedasticity_tests.json",
+    "results\\phase8\\phase8_1_lifestage_error_profiles.csv",
+    "results\\phase8\\phase8_1_engine_level_uq.csv",
+    "reports\\figures\\phase8\\phase8_1_residual_diagnostics.png"
+  ]
+}

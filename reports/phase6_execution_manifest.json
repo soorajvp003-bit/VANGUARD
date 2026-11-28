@@ -1,0 +1,20 @@
+{
+  "phase": 6,
+  "optimization_method": "RandomizedSearchCV with GroupKFold; Optuna was not installed",
+  "random_seed": 42,
+  "raw_trials_per_model": 30,
+  "temporal_trials_per_model_per_configuration": 5,
+  "model_versions": {
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  },
+  "model_threads": 2,
+  "search_jobs": 1,
+  "hpo_elapsed_seconds": 8552.100492000001,
+  "workflow_elapsed_seconds": 5319.504807,
+  "internal_group_folds": 5,
+  "all_internal_folds_engine_disjoint": true,
+  "official_test_trajectory_or_rul_used_for_modeling": false,
+  "final_validation_used_for_tuning_or_feature_selection": false,
+  "validation_evaluation_count": 18
+}

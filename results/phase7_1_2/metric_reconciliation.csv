@@ -1,0 +1,10 @@
+metric_name,value,sample_size,convention,source
+validation_target_variance_ddof0,4310.17272238287,4070,"Population variance (N=4,070, ddof=0)",val_f2['RUL']
+validation_target_variance_ddof1,4311.231993142856,4070,"Sample variance (N=4,070, ddof=1)",val_f2['RUL']
+test_target_variance_ddof0,1726.8695999999995,100,"Population variance (N=100, ddof=0)",Official test ground truth
+test_target_variance_ddof1,1744.312727272727,100,"Sample variance (N=100, ddof=1)",Official test ground truth
+validation_mse,918.732014,4070,Mean Squared Error,Phase 6 validation predictions
+test_mse,846.3039407694222,100,Mean Squared Error,Exact pipeline test inference
+validation_r2,0.7868456618387949,4070,1 - MSE / Var(ddof=0),Phase 6 reported R2
+test_r2,0.5099201811361886,100,1 - MSE / Var(ddof=0),Phase 7 reported R2
+counterfactual_test_r2_illustrative_only,0.8036496457846022,100,1 - MSE_test / Var_val(ddof=0),Illustrative thought experiment (NOT valid test metric)

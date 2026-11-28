@@ -1,0 +1,16 @@
+VANGUARD Phase 8.4 — Documentation Addendum Verification Record
+================================================================================
+Addendum Path:    reports/phase8/phase8_4_documentation_addendum_v1.md
+Addendum SHA-256: 06b481997ad71e56de483c147b531106c78df76c2dc43c2af07fde4dbdc4a074
+File Size:        19374 bytes
+Creation Date:    2026-11-06
+Authoritative Verification Status: VERIFIED
+Cryptographic Protocol: Non-self-referential external verification record
+================================================================================
+Preservation Baseline Check:
+- Original Technical Report (reports/phase8_4/phase8_4_sensor_robustness_report.md): 64e7684a8d8c26ab4ab3ffe1f398d4760c86dafe3641bbaf33535bc61f9bf7c0 (VERIFIED)
+- Original Forensic Audit (reports/phase8_4/phase8_4_independent_forensic_audit.md): a3623f842bb64efa53301c112bc614a2235bbd07462069882b985e59f673cfe7 (VERIFIED)
+- Champion Model (models/phase7/final_xgboost_pipeline.joblib): 9a440c6c5c54cb1c9471368869166c0f037b8e121f54fc5551bb60eaa2a1a6ce (VERIFIED)
+- Conformal Calibrator (models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib): d9ed1aa5e07209da642cf1e626dc11a30cf51411f9c0d1dfc4c562b5b98b7709 (VERIFIED)
+- Total Baseline Assets: 76/76 Verified (0 Mismatches)
+================================================================================

@@ -1,0 +1,322 @@
+{
+  "phase": 6,
+  "verified_at_utc": "2026-11-05T08:46:45.496705+00:00",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "commands": {
+    "notebook_execution": {
+      "command": ".venv/Scripts/python.exe -m jupyter nbconvert --to notebook --execute --inplace notebooks/06_advanced_ml_modeling.ipynb",
+      "exit_code": 0,
+      "passed": true
+    },
+    "compile_checks": {
+      "command": ".venv/Scripts/python.exe -m compileall -q src scripts tests",
+      "exit_code": 0,
+      "passed": true
+    },
+    "complete_pytest_suite": {
+      "command": ".venv/Scripts/python.exe -m pytest -v",
+      "exit_code": 0,
+      "passed": true
+    }
+  },
+  "split": {
+    "random_seed": 42,
+    "validation_fraction": 0.2,
+    "training_engine_ids": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      72,
+      73,
+      75,
+      76,
+      79,
+      80,
+      82,
+      83,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "validation_engine_ids": [
+      1,
+      5,
+      11,
+      13,
+      19,
+      23,
+      31,
+      32,
+      34,
+      40,
+      45,
+      46,
+      54,
+      71,
+      74,
+      77,
+      78,
+      81,
+      84,
+      91
+    ],
+    "training_engine_count": 80,
+    "validation_engine_count": 20,
+    "training_row_count": 16561,
+    "validation_row_count": 4070,
+    "engine_overlap_count": 0,
+    "matches_phase2": true,
+    "matches_phase4": true,
+    "matches_phase5": true,
+    "official_test_trajectory_loaded": false,
+    "official_test_rul_loaded": false
+  },
+  "models": {
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  },
+  "hpo": {
+    "method": "RandomizedSearchCV with GroupKFold; Optuna was not installed",
+    "raw_trials_per_model": 30,
+    "temporal_trials_per_model_per_configuration": 5,
+    "internal_group_folds": 5,
+    "cv_record_count": 150,
+    "all_folds_engine_disjoint": true,
+    "final_validation_used_for_tuning": false
+  },
+  "integrity": {
+    "official_test_trajectory_or_rul_used_for_modeling": false,
+    "phase6_model_source_test_data_references": [],
+    "known_existing_test_suite_access": "tests/test_loader.py::test_official_fd001_files_load_when_acquired reads official test artifacts to test the existing loader; those data are not passed into Phase 6 modeling or model selection.",
+    "forbidden_predictor_columns": [
+      "RUL",
+      "RUL_capped",
+      "time_in_cycles",
+      "unit_number"
+    ],
+    "predictor_exclusion_check_passed": true,
+    "training_only_pipeline_preprocessing": true,
+    "current_past_only_temporal_features": true,
+    "target_alignment_preserved": true,
+    "final_validation_used_for_tuning_or_feature_selection": false,
+    "max_pooled_metric_recalculation_difference": 0.0,
+    "max_engine_metric_recalculation_difference": 0.0,
+    "metric_tolerance": 1e-09,
+    "prediction_groups_recalculated": [
+      {
+        "experiment_id": "phase6_final__xgboost__F1_raw__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F1_raw__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F2_temporal_means_slopes__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F2_temporal_means_slopes__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F3_full_temporal__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F3_full_temporal__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F1_constants_removed__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__xgboost__F1_without_settings__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_default_baseline__xgboost__F1_raw__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F1_raw__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F1_raw__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F2_temporal_means_slopes__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F2_temporal_means_slopes__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F3_full_temporal__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F3_full_temporal__RUL_capped__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F1_constants_removed__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_final__lightgbm__F1_without_settings__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      },
+      {
+        "experiment_id": "phase6_default_baseline__lightgbm__F1_raw__RUL__training_median_imputation",
+        "prediction_rows": 4070,
+        "engine_count": 20,
+        "max_metric_difference": 0.0
+      }
+    ],
+    "historical_phase1_to_phase5_artifact_preservation": {
+      "baseline_snapshot_available": true,
+      "file_count": 115,
+      "unchanged": true,
+      "changed_files": []
+    },
+    "notebook_errors": []
+  },
+  "execution": {
+    "experiment_count": 18,
+    "execution_status_counts": {
+      "completed": 18
+    },
+    "trial_count": 30,
+    "outputs_checked": [
+      "notebooks\\06_advanced_ml_modeling.ipynb",
+      "reports\\phase6_advanced_ml_report.md",
+      "reports\\tables\\phase6_experiment_results.csv",
+      "reports\\tables\\phase6_hyperparameters.csv",
+      "reports\\tables\\phase6_engine_metrics.csv",
+      "reports\\tables\\phase6_cv_results.csv",
+      "reports\\tables\\phase6_predictions.csv",
+      "reports\\tables\\phase6_optimization_history.csv",
+      "reports\\tables\\phase6_feature_configurations.csv",
+      "reports\\tables\\phase6_feature_provenance.csv",
+      "reports\\tables\\phase6_cv_fold_manifest.csv",
+      "reports\\tables\\phase6_missing_strategy_cv.csv",
+      "reports\\phase6_execution_manifest.json",
+      "reports\\figures\\phase6_phase5_vs_phase6_rmse.png",
+      "reports\\figures\\phase6_phase5_vs_phase6_mae.png",
+      "reports\\figures\\phase6_model_comparison.png",
+      "reports\\figures\\phase6_feature_configuration_comparison.png",
+      "reports\\figures\\phase6_actual_vs_predicted.png",
+      "reports\\figures\\phase6_residual_analysis.png",
+      "reports\\figures\\phase6_engine_performance.png",
+      "reports\\figures\\phase6_engine84_profile.png",
+      "reports\\figures\\phase6_optimization_history.png",
+      "reports\\figures\\phase6_cv_fold_performance.png",
+      "reports\\figures\\phase6_training_vs_inference_time.png"
+    ]
+  }
+}

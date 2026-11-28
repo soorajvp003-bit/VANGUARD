@@ -1,0 +1,106 @@
+{
+  "stage": "Stage 4 - Cross-Validation Audit",
+  "fold_manifest_audit": {
+    "total_manifest_records": 5,
+    "unique_folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "all_engine_overlap_zero": true,
+    "training_engine_counts": [
+      64
+    ],
+    "validation_engine_counts": [
+      16
+    ],
+    "folds_detail": [
+      {
+        "fold": 1,
+        "training_rows": 13250,
+        "validation_rows": 3311,
+        "training_engine_count": 64,
+        "validation_engine_count": 16,
+        "engine_overlap_count": 0,
+        "overlap_engines": []
+      },
+      {
+        "fold": 2,
+        "training_rows": 13258,
+        "validation_rows": 3303,
+        "training_engine_count": 64,
+        "validation_engine_count": 16,
+        "engine_overlap_count": 0,
+        "overlap_engines": []
+      },
+      {
+        "fold": 3,
+        "training_rows": 13251,
+        "validation_rows": 3310,
+        "training_engine_count": 64,
+        "validation_engine_count": 16,
+        "engine_overlap_count": 0,
+        "overlap_engines": []
+      },
+      {
+        "fold": 4,
+        "training_rows": 13242,
+        "validation_rows": 3319,
+        "training_engine_count": 64,
+        "validation_engine_count": 16,
+        "engine_overlap_count": 0,
+        "overlap_engines": []
+      },
+      {
+        "fold": 5,
+        "training_rows": 13243,
+        "validation_rows": 3318,
+        "training_engine_count": 64,
+        "validation_engine_count": 16,
+        "engine_overlap_count": 0,
+        "overlap_engines": []
+      }
+    ]
+  },
+  "cv_results_audit": {
+    "total_cv_records": 150,
+    "models_evaluated": [
+      "xgboost"
+    ],
+    "feature_configurations": [
+      "F1_raw"
+    ],
+    "all_cv_overlap_zero": true,
+    "models_summary": [
+      {
+        "model_name": "xgboost",
+        "feature_configuration": "F1_raw",
+        "selected_trial_id": "phase6_cv_xgboost__F1_raw__RUL__seed42__trial015",
+        "fold_count": 5,
+        "fold_rmses": [
+          48.23885414507194,
+          42.54425436664628,
+          46.257752841831895,
+          43.71259970544315,
+          41.2563280753714
+        ],
+        "fold_maes": [
+          33.57539371117765,
+          28.93974904771505,
+          33.7951961185997,
+          30.6217320228995,
+          31.53796251313093
+        ],
+        "mean_cv_rmse": 44.40195782687293,
+        "recalculated_mean_rmse": 44.40195782687293,
+        "std_cv_rmse": 2.5293086720843907,
+        "recalculated_std_rmse": 2.5293086720843907,
+        "mean_cv_mae": 31.694006682704565,
+        "recalculated_mean_mae": 31.694006682704565
+      }
+    ]
+  },
+  "overall_cv_integrity_status": "PASS"
+}

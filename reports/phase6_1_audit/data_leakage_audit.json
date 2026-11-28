@@ -1,0 +1,56 @@
+{
+  "stage": "Stage 3 - Data Leakage and Feature Engineering Audit",
+  "dataset_isolation": {
+    "training_engines": 80,
+    "validation_engines": 20,
+    "training_rows": 16561,
+    "validation_rows": 4070,
+    "engine_overlap_count": 0,
+    "matches_phase2": true,
+    "matches_phase4": true,
+    "matches_phase5": true,
+    "official_test_trajectory_loaded": false,
+    "official_test_rul_loaded": false
+  },
+  "predictor_exclusion_audit": {
+    "F1_raw": {
+      "predictor_count": 24,
+      "forbidden_columns_found": [],
+      "passed": true
+    },
+    "F1_constants_removed": {
+      "predictor_count": 18,
+      "forbidden_columns_found": [],
+      "passed": true
+    },
+    "F1_without_settings": {
+      "predictor_count": 21,
+      "forbidden_columns_found": [],
+      "passed": true
+    },
+    "F2_temporal_means_slopes": {
+      "predictor_count": 150,
+      "forbidden_columns_found": [],
+      "passed": true
+    },
+    "F3_full_temporal": {
+      "predictor_count": 360,
+      "forbidden_columns_found": [],
+      "passed": true
+    }
+  },
+  "temporal_leakage_audit": {
+    "grouping_verified": true,
+    "chronological_sorting_verified": true,
+    "future_leakage_in_provenance": false,
+    "rul_target_in_provenance": false
+  },
+  "feature_counts": {
+    "F1_raw": 24,
+    "F1_constants_removed": 18,
+    "F1_without_settings": 21,
+    "F2_temporal_means_slopes": 150,
+    "F3_full_temporal": 360
+  },
+  "overall_leakage_status": "PASS"
+}

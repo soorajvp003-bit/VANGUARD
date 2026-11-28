@@ -1,0 +1,123 @@
+{
+  "project": "VANGUARD — Intelligent Predictive Maintenance and Early Failure Detection",
+  "dataset": "NASA C-MAPSS FD001",
+  "phase": "8.5",
+  "phase_title": "Fine-Grained Engine Life-Stage Robustness",
+  "record_version": "v1",
+  "record_date": "2026-11-06",
+  "execution_integrity_verdict": "CERTIFIED",
+  "scientific_hypothesis_verdict": "FAILED",
+  "milestone_verdict": "CONDITIONALLY_CERTIFIED",
+  "owner_acknowledgment_status": "PENDING",
+  "formal_closure_status": "PENDING",
+  "phase_8_6_authorization_status": "NOT_AUTHORIZED",
+  "audit_report_path": "reports/phase8/phase8_5_post_execution_forensic_audit_v1.md",
+  "audit_json_path": "reports/phase8/phase8_5_post_execution_forensic_audit_v1.json",
+  "owner_acknowledgment_path": "reports/phase8/phase8_5_owner_acknowledgment_v1.md",
+  "conditional_closure_record_path": "reports/phase8/phase8_5_conditional_closure_record_v1.md",
+  "criteria": {
+    "CRIT-8.5.1": {
+      "name": "Accuracy progression monotonicity (MedAE across Stages 2 to 5)",
+      "status": "FAILED",
+      "threshold": "MedAE(11-30) <= MedAE(31-50) < MedAE(51-100) < MedAE(>100)",
+      "observed": [5.451481819152832, 4.661334991455078, 29.572036743164062, 18.892776489257812],
+      "inversions_detected": [
+        "Stage 2 MedAE (5.45c) > Stage 3 MedAE (4.66c)",
+        "Stage 4 MedAE (29.57c) > Stage 5 MedAE (18.89c)"
+      ]
+    },
+    "CRIT-8.5.2": {
+      "name": "Critical terminal precision (Stage 1 MedAE <= 3.50 cycles)",
+      "status": "PASSED",
+      "threshold": "<= 3.50 cycles",
+      "observed": 2.0107851028442383,
+      "ci95": [1.4424734115600586, 2.99484920501709]
+    },
+    "CRIT-8.5.3": {
+      "name": "Cohort support consistency (Exactly 100 test engines)",
+      "status": "PASSED",
+      "threshold": "Exactly 100 engines with counts [7, 18, 8, 34, 33]",
+      "observed_total": 100,
+      "observed_counts": [7, 18, 8, 34, 33]
+    },
+    "RQ5-H5": {
+      "name": "Mean Absolute Error progression monotonicity (Stages 1 to 5)",
+      "status": "FAILED",
+      "threshold": "MAE(0-10) <= MAE(11-30) <= MAE(31-50) < MAE(51-100) < MAE(>100)",
+      "observed": [2.3389201845441545, 8.126414404975044, 8.088786125183105, 29.662153356215534, 26.349689599239465],
+      "inversions_detected": [
+        "Stage 2 MAE (8.13c) > Stage 3 MAE (8.09c)",
+        "Stage 4 MAE (29.66c) > Stage 5 MAE (26.35c)"
+      ]
+    },
+    "EXT-8.5.1": {
+      "name": "Phase 7 late-life consistency (Actual RUL <= 50 cycles, N=33)",
+      "status": "PASSED",
+      "reference_mae": 6.8896,
+      "observed_mae": 6.889642108570445,
+      "reference_rmse": 10.7196,
+      "observed_rmse": 10.719737117394253
+    },
+    "EXT-8.5.2": {
+      "name": "Conformal prediction interval contraction (Stage 1 width < Stage 5 width)",
+      "status": "PASSED",
+      "stage1_mean_width_90": 17.60213764233914,
+      "stage5_mean_width_90": 108.27278705524097,
+      "contraction_ratio": 6.151116
+    },
+    "EXT-8.5.3": {
+      "name": "Sequential trajectory stability tracking",
+      "status": "QUALIFIED_PASS",
+      "total_jumps_over_30": 158,
+      "engines_with_jumps_over_30": 74,
+      "stage_jump_counts": {
+        "Stage 1 (0-10 c)": 0,
+        "Stage 2 (11-30 c)": 0,
+        "Stage 3 (31-50 c)": 3,
+        "Stage 4 (51-100 c)": 10,
+        "Stage 5 (>100 c)": 145
+      }
+    },
+    "INT-8.5.1": {
+      "name": "Model and calibrator immutability",
+      "status": "PASSED",
+      "champion_sha256": "9a440c6c5c54cb1c9471368869166c0f037b8e121f54fc5551bb60eaa2a1a6ce",
+      "calibrator_sha256": "d9ed1aa5e07209da642cf1e626dc11a30cf51411f9c0d1dfc4c562b5b98b7709"
+    },
+    "INT-8.5.2": {
+      "name": "Raw dataset immutability",
+      "status": "PASSED",
+      "train_raw_sha256": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+      "test_raw_sha256": "3cda7109ce17bafb5443f2ac926cfcf88154b941b8c4cf95eb55d1ddd6f52851",
+      "rul_raw_sha256": "a19c8ec94931949d0485bdc35118206e9c81c4547b422efb9cf86f4ceddbceca"
+    }
+  },
+  "accepted_limitations": [
+    "Small sample sizes in Stage 1 (N=7) and Stage 3 (N=8) yield wide bootstrap confidence intervals.",
+    "Prognostic error monotonicity failed across both MedAE and MAE due to Stage 2/3 and Stage 4/5 inversions.",
+    "High sequential prediction volatility in Stage 5 (145 jumps > 30 cycles), requiring temporal smoothing for early-life operational deployment.",
+    "Historical Phase 8.4 held-out validation evaluation remains qualified as a mixed-population analysis."
+  ],
+  "closure_conditions": [
+    "Project owner formal sign-off on reports/phase8/phase8_5_owner_acknowledgment_v1.md.",
+    "Explicit acceptance of failed criteria CRIT-8.5.1 and RQ5-H5 without model retraining or threshold modification.",
+    "Formal acknowledgment of early-life trajectory jitter limitation.",
+    "Confirmation that Phase 8.6 implementation remains paused until approval is granted."
+  ],
+  "evidence_paths": {
+    "champion_model": "models/phase7/final_xgboost_pipeline.joblib",
+    "conformal_calibrator": "models/phase8/auxiliary/phase8_2_conformal_calibrator.joblib",
+    "raw_train": "data/raw/CMAPSS/train_FD001.txt",
+    "raw_test": "data/raw/CMAPSS/test_FD001.txt",
+    "raw_rul": "data/raw/CMAPSS/RUL_FD001.txt",
+    "sealed_predictions": "results/phase8/phase8_5_sealed_test_predictions.csv",
+    "metrics_csv": "results/phase8/phase8_5_lifestage_metrics.csv",
+    "trajectory_stability_csv": "results/phase8/phase8_5_trajectory_stability.csv",
+    "verification_json": "results/phase8/phase8_5_verification.json",
+    "research_report": "reports/phase8/phase8_5_lifestage_robustness_report.md",
+    "forensic_audit_md": "reports/phase8/phase8_5_post_execution_forensic_audit_v1.md",
+    "forensic_audit_json": "reports/phase8/phase8_5_post_execution_forensic_audit_v1.json",
+    "owner_acknowledgment_md": "reports/phase8/phase8_5_owner_acknowledgment_v1.md",
+    "closure_record_md": "reports/phase8/phase8_5_conditional_closure_record_v1.md"
+  }
+}

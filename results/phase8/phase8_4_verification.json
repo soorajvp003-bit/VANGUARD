@@ -1,0 +1,47 @@
+{
+  "subphase": "Phase 8.4: Sensor Robustness and Perturbation Stress Testing",
+  "gate_status": "PASSED",
+  "gate_criteria": {
+    "CRIT-8.4.1 (Immutability Protection)": {
+      "description": "Zero bytes modified in raw test/train files; 38 protected artifacts intact",
+      "protected_artifact_count": 38,
+      "checksum_mismatches": 0,
+      "passed": true
+    },
+    "CRIT-8.4.2 (Noise Resilience)": {
+      "description": "Under kappa=0.10*sigma, % dRMSE <= 10.0% and RMSE <= 32.00 cycles",
+      "clean_baseline_rmse": 29.09130352475499,
+      "noise_0_10_mean_rmse": 29.3682251956198,
+      "pct_delta_rmse": 0.9519053370336813,
+      "threshold_pct": 10.0,
+      "threshold_rmse": 32.0,
+      "passed": true
+    },
+    "CRIT-8.4.3 (Missingness Resilience)": {
+      "description": "Pipeline executes gracefully under rho in {5%, 10%, 20%} via median imputer with 0 errors",
+      "error_counts": {
+        "rho_5pct": 0,
+        "rho_10pct": 0,
+        "rho_20pct": 0
+      },
+      "passed": true
+    },
+    "CRIT-8.4.4 (Sensor Ranking Alignment)": {
+      "description": "Single-sensor dropout identifies sensor_21 and sensor_4 as top-2 degraders",
+      "rank_1_sensor": "sensor_21",
+      "rank_2_sensor": "sensor_4",
+      "rank_1_pct_delta_rmse": 25.555259289618697,
+      "rank_2_pct_delta_rmse": 25.00582546669086,
+      "passed": true
+    }
+  },
+  "artifacts_generated": [
+    "results\\phase8\\phase8_4_sensor_noise_stress.csv",
+    "results\\phase8\\phase8_4_sensor_missingness_stress.csv",
+    "results\\phase8\\phase8_4_sensor_freeze_stress.csv",
+    "results\\phase8\\phase8_4_sensor_dropout_ranking.csv",
+    "results\\phase8\\phase8_4_sensor_drift_sensitivity.csv",
+    "results\\phase8\\phase8_4_lifestage_robustness.csv",
+    "reports\\figures\\phase8\\phase8_4_sensor_robustness.png"
+  ]
+}

@@ -190,7 +190,7 @@ def main() -> None:
         engine_id = st.sidebar.selectbox("Select Engine Unit", options=engine_ids, index=0)
         set_state("selected_engine_id", engine_id)
 
-    # Cycle Scrubber
+    # Cycle Scrubber (Sidebar slider shown on pages other than Trajectory Replay)
     full_trajectory = get_engine_trajectory(active_df, engine_id)
     min_cycle = int(full_trajectory[CYCLE_COLUMN].min())
     max_cycle = int(full_trajectory[CYCLE_COLUMN].max())
@@ -200,15 +200,30 @@ def main() -> None:
         current_cycle = max_cycle
         set_active_cycle(current_cycle, min_cycle, max_cycle)
 
-    selected_cycle = st.sidebar.slider(
-        "Operating Cycle (time_in_cycles)",
-        min_value=min_cycle,
-        max_value=max_cycle,
-        value=current_cycle,
-        step=1,
-        help="Scrub backwards through engine history to evaluate historical RUL predictions.",
-    )
-    set_active_cycle(selected_cycle, min_cycle, max_cycle)
+    if selected_page_id != PAGE_TRAJECTORY_REPLAY:
+        selected_cycle = st.sidebar.slider(
+            "Operating Cycle (time_in_cycles)",
+            min_value=min_cycle,
+            max_value=max_cycle,
+            value=current_cycle,
+            step=1,
+            key="sidebar_cycle_slider",
+            help="Scrub backwards through engine history to evaluate historical RUL predictions.",
+        )
+        if selected_cycle != get_state("selected_cycle"):
+            set_active_cycle(selected_cycle, min_cycle, max_cycle)
+    else:
+        st.sidebar.markdown(
+            """
+            <div style="background-color: #0c4a6e; border-left: 3px solid #38bdf8; padding: 8px 12px; 
+                        border-radius: 4px; margin-bottom: 12px; font-size: 0.8rem; color: #e0f2fe;">
+                ⏱️ <strong>Replay Controls Active</strong><br/>
+                Operating cycle scrubbing and playback are controlled by the dedicated transport toolbar on Page 3.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        selected_cycle = current_cycle
 
     # Uncertainty Confidence Level
     conf_level = st.sidebar.radio(
@@ -288,7 +303,7 @@ def main() -> None:
     elif selected_page_id == PAGE_TURBOFAN_VISUALIZER:
         render_page_turbofan_visualizer(engine_id, selected_cycle, max_cycle, conf_level, pred_res)
     elif selected_page_id == PAGE_TRAJECTORY_REPLAY:
-        render_page_trajectory_replay(engine_id, selected_cycle, hist_preds, pred_res)
+        render_page_trajectory_replay(engine_id, selected_cycle, hist_preds, pred_res, full_trajectory=full_trajectory)
     elif selected_page_id == PAGE_SENSOR_ANALYTICS:
         render_page_sensor_analytics(full_trajectory, selected_cycle, selected_sensors)
     elif selected_page_id == PAGE_ENGINE_COMPARISON:

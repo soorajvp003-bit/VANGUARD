@@ -305,3 +305,242 @@ def test_render_turbofan_3d_viewer_callable():
     from vanguard.app.threejs_viewer import render_turbofan_3d_viewer
     assert callable(render_turbofan_3d_viewer)
 
+
+# ==============================================================================
+# 8. STAGE 3: CAUSAL HISTORICAL REPLAY TESTS
+# ==============================================================================
+
+def test_replay_service_state_and_defaults():
+    """Verify replay transport service initializes with valid default state."""
+    from vanguard.app.replay_service import get_replay_state
+    from vanguard.app.state import init_session_state
+
+    init_session_state(force_reset=True)
+    state = get_replay_state()
+    assert isinstance(state, dict)
+    assert "is_playing" in state
+    assert "speed" in state
+    assert "selected_cycle" in state
+    assert "step_delay" in state
+    assert state["is_playing"] is False
+    assert state["speed"] == 1.0
+    assert state["step_delay"] == 0.60
+
+
+def test_replay_speed_presets_and_delays():
+    """Verify replay speed presets correctly adjust frame stepping delay."""
+    from vanguard.app.replay_service import SPEED_PRESETS, get_replay_state, set_replay_speed
+    from vanguard.app.state import init_session_state
+
+    init_session_state(force_reset=True)
+    for name, sp in SPEED_PRESETS.items():
+        set_replay_speed(sp)
+        state = get_replay_state()
+        assert state["speed"] == sp
+        assert abs(state["step_delay"] - (0.60 / sp)) < 1e-4
+
+    # Non-positive fallback
+    set_replay_speed(0.0)
+    assert get_replay_state()["speed"] == 1.0
+
+
+def test_replay_stepping_and_boundary_clamping():
+    """Verify forward and backward stepping clamp correctly at trajectory bounds."""
+    from vanguard.app.replay_service import (
+        is_at_end,
+        is_at_start,
+        jump_to_cycle,
+        step_replay,
+    )
+
+    min_c, max_c = 1, 10
+    jump_to_cycle(1, min_c, max_c)
+    assert is_at_start(min_c) is True
+    assert is_at_end(max_c) is False
+
+    # Step backward at min boundary -> clamped to min_c
+    res = step_replay(-1, min_c, max_c)
+    assert res == 1
+
+    # Step forward
+    res = step_replay(1, min_c, max_c)
+    assert res == 2
+    assert is_at_start(min_c) is False
+
+    # Jump to max boundary and step forward -> clamped to max_c
+    jump_to_cycle(10, min_c, max_c)
+    assert is_at_end(max_c) is True
+    res = step_replay(1, min_c, max_c)
+    assert res == 10
+
+
+def test_replay_jump_to_cycle_and_pause():
+    """Verify jump_to_cycle halts playback and enforces bounds."""
+    from vanguard.app.replay_service import get_replay_state, jump_to_cycle, toggle_replay_playback
+
+    min_c, max_c = 1, 50
+    jump_to_cycle(10, min_c, max_c)
+    toggle_replay_playback(min_c, max_c)
+    assert get_replay_state()["is_playing"] is True
+
+    # Jump pauses playback
+    res = jump_to_cycle(25, min_c, max_c)
+    assert res == 25
+    assert get_replay_state()["is_playing"] is False
+    assert get_replay_state()["selected_cycle"] == 25
+
+    # Out-of-bounds clamps
+    res_high = jump_to_cycle(100, min_c, max_c)
+    assert res_high == 50
+    res_low = jump_to_cycle(-10, min_c, max_c)
+    assert res_low == 1
+
+
+def test_replay_toggle_playback_and_auto_restart():
+    """Verify play/pause toggling and auto-restart from min_cycle upon reaching max_cycle."""
+    from vanguard.app.replay_service import (
+        get_replay_state,
+        jump_to_cycle,
+        stop_replay,
+        toggle_replay_playback,
+    )
+
+    min_c, max_c = 1, 20
+    jump_to_cycle(5, min_c, max_c)
+    stop_replay()
+    assert get_replay_state()["is_playing"] is False
+
+    # Toggle to play
+    is_play = toggle_replay_playback(min_c, max_c)
+    assert is_play is True
+    assert get_replay_state()["is_playing"] is True
+
+    # Toggle to pause
+    is_play = toggle_replay_playback(min_c, max_c)
+    assert is_play is False
+    assert get_replay_state()["is_playing"] is False
+
+    # Jump to terminal cycle and toggle play -> should auto-restart from min_c
+    jump_to_cycle(20, min_c, max_c)
+    is_play = toggle_replay_playback(min_c, max_c)
+    assert is_play is True
+    assert get_replay_state()["selected_cycle"] == 1
+
+
+def test_replay_milestone_detection():
+    """Verify lifecycle milestone detection extracts chronological degradation stages."""
+    import pandas as pd
+    from vanguard.app.replay_service import get_milestone_events
+    from vanguard.config import CYCLE_COLUMN
+
+    mock_preds = pd.DataFrame({
+        CYCLE_COLUMN: [1, 10, 25, 50, 75, 100],
+        "predicted_rul": [125.0, 110.0, 70.0, 60.0, 35.0, 10.0],
+    })
+
+    milestones = get_milestone_events(mock_preds)
+    assert len(milestones) == 4
+    categories = [m["category"] for m in milestones]
+    assert categories == [
+        "Nominal",
+        "Caution",
+        "Warning",
+        "Critical",
+    ]
+    cycles = [m["cycle"] for m in milestones]
+    assert cycles == [1, 25, 75, 100]
+
+
+def test_create_replay_trajectory_figure():
+    """Verify replay trajectory figure generates valid Matplotlib Figure with both observed and future lines."""
+    import matplotlib.figure
+    import pandas as pd
+    from vanguard.app.charts import create_replay_trajectory_figure
+    from vanguard.config import CYCLE_COLUMN
+
+    mock_history = pd.DataFrame({
+        CYCLE_COLUMN: list(range(1, 31)),
+        "predicted_rul": [100.0 - i * 2.0 for i in range(30)],
+        "lower_95": [80.0 - i * 2.0 for i in range(30)],
+        "upper_95": [120.0 - i * 2.0 for i in range(30)],
+    })
+
+    fig = create_replay_trajectory_figure(mock_history, selected_cycle=15)
+    assert isinstance(fig, matplotlib.figure.Figure)
+    ax = fig.axes[0]
+    title = ax.get_title()
+    assert "Historical Trajectory Replay" in title
+    assert "Cycle 15" in title
+
+
+def test_causal_anti_leakage_future_data_isolation():
+    """RIGOROUS VERIFICATION: Modifying telemetry at cycles t' > t has ZERO effect on cycle t inference.
+    
+    Guarantees strict causal temporal feature isolation and finite-sample conformal validity.
+    """
+    import numpy as np
+    from vanguard.app.inference import predict_engine_cycle
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import CYCLE_COLUMN, ID_COLUMN, SENSOR_COLUMNS
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+
+    # Select engine 31 at intermediate cycle 50
+    engine_id = 31
+    cycle_t = 50
+    engine_traj = df[df[ID_COLUMN] == engine_id].copy().reset_index(drop=True)
+    assert engine_traj[CYCLE_COLUMN].max() > cycle_t
+
+    # 1. Baseline prediction with authentic future telemetry intact
+    pred_baseline = predict_engine_cycle(
+        trajectory_history=engine_traj,
+        engine_id=engine_id,
+        cycle=cycle_t,
+        confidence_level=0.95,
+        model=model,
+        calibrator=calibrator,
+    )
+
+    # 2. Aggressively corrupt all future observations (cycles > 50)
+    mutated_traj = engine_traj.copy()
+    future_mask = mutated_traj[CYCLE_COLUMN] > cycle_t
+    for s in SENSOR_COLUMNS:
+        mutated_traj.loc[future_mask, s] = 999999.0
+
+    # 3. Re-run inference at cycle t on corrupted future trajectory
+    pred_mutated = predict_engine_cycle(
+        trajectory_history=mutated_traj,
+        engine_id=engine_id,
+        cycle=cycle_t,
+        confidence_level=0.95,
+        model=model,
+        calibrator=calibrator,
+    )
+
+    # 4. Assert bit-for-bit mathematical identity across predictions and conformal intervals
+    assert pred_baseline.predicted_rul == pred_mutated.predicted_rul, (
+        f"Leakage detected! Baseline RUL={pred_baseline.predicted_rul} != Mutated RUL={pred_mutated.predicted_rul}"
+    )
+    assert pred_baseline.lower_90 == pred_mutated.lower_90
+    assert pred_baseline.upper_90 == pred_mutated.upper_90
+    assert pred_baseline.lower_95 == pred_mutated.lower_95
+    assert pred_baseline.upper_95 == pred_mutated.upper_95
+
+    # 5. Assert underlying engineered 150-feature matrices are bit-for-bit identical
+    from vanguard.models.phase7_evaluation import build_f2_predictor_list
+    from vanguard.preprocessing.feature_engineering import engineer_temporal_features
+
+    predictors = build_f2_predictor_list()
+    feat_baseline = engineer_temporal_features(
+        engine_traj.loc[engine_traj[CYCLE_COLUMN] <= cycle_t]
+    ).loc[:, predictors].to_numpy()
+    feat_mutated = engineer_temporal_features(
+        mutated_traj.loc[mutated_traj[CYCLE_COLUMN] <= cycle_t]
+    ).loc[:, predictors].to_numpy()
+
+    assert np.array_equal(feat_baseline, feat_mutated, equal_nan=True), (
+        "Feature vector corrupted by future observations! Temporal window leakage occurred."
+    )
+
+

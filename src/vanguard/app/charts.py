@@ -178,3 +178,127 @@ def create_conformal_gauge_figure(
 
     fig.tight_layout()
     return fig
+
+
+def create_replay_trajectory_figure(
+    history_df: pd.DataFrame,
+    selected_cycle: int,
+) -> matplotlib.figure.Figure:
+    """Create historical trajectory plot with explicit visual separation between past observed
+    telemetry (cycles <= selected_cycle) and future reference context (cycles > selected_cycle).
+    
+    Guarantees visual clarity of causal bounds with zero confusion about historical vs future data.
+    """
+    fig, ax = plt.subplots(figsize=(10, 4.4), facecolor=BG_DARK)
+    ax.set_facecolor(CARD_BG)
+
+    cycles = history_df[CYCLE_COLUMN].to_numpy()
+    preds = history_df["predicted_rul"].to_numpy()
+    lo95 = history_df["lower_95"].to_numpy()
+    hi95 = history_df["upper_95"].to_numpy()
+
+    obs_mask = cycles <= selected_cycle
+    fut_mask = cycles >= selected_cycle  # Include selected_cycle for visual continuity
+
+    # 1. Observed Past / Current Interval (cycles <= selected_cycle)
+    if np.any(obs_mask):
+        obs_cycles = cycles[obs_mask]
+        obs_preds = preds[obs_mask]
+        obs_lo = lo95[obs_mask]
+        obs_hi = hi95[obs_mask]
+
+        ax.fill_between(
+            obs_cycles, obs_lo, obs_hi,
+            color=ACCENT_BLUE, alpha=0.25,
+            label="95% Conformal Envelope (Observed History)"
+        )
+        ax.plot(
+            obs_cycles, obs_preds,
+            color=PRIMARY_CYAN, linewidth=2.4,
+            label="Observed Predicted RUL (Causal History)"
+        )
+
+    # 2. Future Reference Context (cycles > selected_cycle)
+    if np.sum(cycles > selected_cycle) > 0:
+        fut_cycles = cycles[fut_mask]
+        fut_preds = preds[fut_mask]
+        fut_lo = lo95[fut_mask]
+        fut_hi = hi95[fut_mask]
+
+        ax.plot(
+            fut_cycles, fut_preds,
+            color="#64748b", linestyle="--", linewidth=1.6, alpha=0.75,
+            label="Future Reference (Retrospective Ground Truth)"
+        )
+        ax.plot(
+            fut_cycles, fut_hi,
+            color="#475569", linestyle=":", linewidth=1.0, alpha=0.45
+        )
+        ax.plot(
+            fut_cycles, fut_lo,
+            color="#475569", linestyle=":", linewidth=1.0, alpha=0.45
+        )
+
+    # 3. Selected Cycle Marker (Current Decision Horizon)
+    if selected_cycle in cycles:
+        idx = int(np.where(cycles == selected_cycle)[0][0])
+        sel_pred = preds[idx]
+        sel_lo = lo95[idx]
+        sel_hi = hi95[idx]
+
+        # Vertical line indicating temporal decision horizon
+        ax.axvline(
+            x=selected_cycle, color=HIGHLIGHT_ROSE, linestyle="--", linewidth=1.8, alpha=0.9,
+            label=f"Decision Horizon (t = {selected_cycle})"
+        )
+
+        # Highlight point
+        ax.scatter(
+            [selected_cycle], [sel_pred],
+            color=HIGHLIGHT_ROSE, s=110, zorder=6,
+            edgecolors="#ffffff", linewidth=1.8
+        )
+
+        # Highlight vertical error bar
+        ax.vlines(
+            x=selected_cycle, ymin=sel_lo, ymax=sel_hi,
+            color=HIGHLIGHT_ROSE, linewidth=2.8, alpha=0.85
+        )
+
+        # Annotation badge text
+        ax.annotate(
+            f"t = {selected_cycle}\nRUL = {sel_pred:.1f} c",
+            xy=(selected_cycle, sel_pred),
+            xytext=(10, 15),
+            textcoords="offset points",
+            color=TEXT_COLOR,
+            fontsize=8.5,
+            fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.3", fc="#0f172a", ec=HIGHLIGHT_ROSE, alpha=0.9),
+            arrowprops=dict(arrowstyle="->", color=HIGHLIGHT_ROSE, lw=1.2),
+            zorder=7,
+        )
+
+    # Styling and Grid
+    ax.set_title(
+        f"Historical Trajectory Replay (Causal Horizon: Cycle {selected_cycle})",
+        color=TEXT_COLOR, fontsize=12, pad=12, fontweight="bold"
+    )
+    ax.set_xlabel("Operating Cycle (time_in_cycles)", color=MUTED_TEXT, fontsize=10)
+    ax.set_ylabel("Remaining Useful Life (cycles)", color=MUTED_TEXT, fontsize=10)
+    ax.tick_params(colors=MUTED_TEXT, labelsize=9)
+    ax.grid(True, linestyle=":", color=GRID_COLOR, alpha=0.7)
+    ax.set_ylim(bottom=0.0)
+
+    legend = ax.legend(
+        facecolor=BG_DARK, edgecolor=GRID_COLOR, labelcolor=TEXT_COLOR,
+        fontsize=8.5, loc="upper right"
+    )
+    legend.get_frame().set_alpha(0.85)
+
+    for spine in ax.spines.values():
+        spine.set_color(GRID_COLOR)
+
+    fig.tight_layout()
+    return fig
+

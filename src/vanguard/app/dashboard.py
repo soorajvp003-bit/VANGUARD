@@ -69,12 +69,9 @@ def get_cached_trajectory_predictions(engine_id: int):
 
 
 def main():
-    # Load Models
-    try:
-        champion_model, conformal_calibrator = get_cached_models()
-    except Exception as exc:
-        st.error(f"Failed to load research models: {exc}")
-        return
+    # Forward to the centralized aerospace command router
+    from vanguard.app.router import main as router_main
+    return router_main()
 
     # Render Header
     render_header()

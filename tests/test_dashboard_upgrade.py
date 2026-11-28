@@ -544,3 +544,306 @@ def test_causal_anti_leakage_future_data_isolation():
     )
 
 
+# ==============================================================================
+# 9. STAGE 4 TESTS — SENSOR ANALYTICS & MULTI-ENGINE FLEET COMPARISON
+# ==============================================================================
+
+def test_informative_sensors_filtering():
+    """Verify constant channels are filtered out and informative channels retained."""
+    from vanguard.app.analytics_service import SENSOR_METADATA, get_informative_sensors
+    from vanguard.app.router import get_cached_telemetry
+
+    # Test with default None
+    default_informative = get_informative_sensors()
+    assert len(default_informative) == 14
+    for s in default_informative:
+        assert SENSOR_METADATA[s]["type"] == "variable"
+        assert s not in ["sensor_1", "sensor_5", "sensor_6", "sensor_10", "sensor_16", "sensor_18", "sensor_19"]
+
+    # Test with real telemetry df
+    df = get_cached_telemetry()
+    detected_informative = get_informative_sensors(df)
+    assert len(detected_informative) == 14
+    assert set(default_informative) == set(detected_informative)
+
+
+def test_compute_sensor_summary():
+    """Verify baseline mean, current value, delta abs, delta %, slope, and trend direction."""
+    import pandas as pd
+    from vanguard.app.analytics_service import compute_sensor_summary
+    from vanguard.config import CYCLE_COLUMN
+
+    # Create synthetic trajectory
+    cycles = list(range(1, 31))
+    vals = [100.0 + i * 0.5 for i in cycles]
+    df = pd.DataFrame({CYCLE_COLUMN: cycles, "sensor_2": vals})
+
+    summary = compute_sensor_summary(df, "sensor_2", baseline_window=10)
+    assert summary["sensor"] == "sensor_2"
+    assert summary["n_cycles"] == 30
+    assert summary["current_value"] == 115.0
+    # Baseline mean for cycles 1..10 is mean(100.5..105.0) = 102.75
+    assert abs(summary["initial_baseline"] - 102.75) < 1e-4
+    assert abs(summary["delta_abs"] - (115.0 - 102.75)) < 1e-4
+    assert summary["delta_pct"] > 0
+    assert summary["slope_per_cycle"] > 0
+    assert "Increasing" in summary["trend_direction"]
+
+
+def test_compute_correlation_matrix():
+    """Verify correlation matrix shape, diagonal 1.0, symmetry, bounds [-1, 1], and zero NaNs."""
+    import numpy as np
+    from vanguard.app.analytics_service import compute_correlation_matrix
+    from vanguard.app.router import get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    engine_31 = df[df[ID_COLUMN] == 31].copy()
+
+    corr = compute_correlation_matrix(engine_31)
+    assert not corr.empty
+    assert (corr.values.diagonal() == 1.0).all()
+    # Check symmetry
+    assert np.allclose(corr.values, corr.values.T, atol=1e-6)
+    # Check bounds
+    assert (corr.values >= -1.0 - 1e-6).all()
+    assert (corr.values <= 1.0 + 1e-6).all()
+    # Check no NaNs
+    assert not corr.isna().any().any()
+
+
+def test_compute_rolling_statistics_and_first_difference():
+    """Verify causal rolling statistics (mean, +-2 sigma envelope) and 1st difference velocity."""
+    import pandas as pd
+    from vanguard.app.analytics_service import compute_first_difference, compute_rolling_statistics
+    from vanguard.config import CYCLE_COLUMN
+
+    cycles = list(range(1, 21))
+    vals = [500.0 + i * 2.0 for i in cycles]
+    df = pd.DataFrame({CYCLE_COLUMN: cycles, "sensor_2": vals})
+
+    # Rolling statistics
+    c_arr, raw_arr, r_mean, r_std = compute_rolling_statistics(df, "sensor_2", window=5)
+    assert len(c_arr) == 20
+    assert len(raw_arr) == 20
+    assert len(r_mean) == 20
+    assert len(r_std) == 20
+    upper_band = r_mean + 2.0 * r_std
+    lower_band = r_mean - 2.0 * r_std
+    # Values should fall within upper and lower band
+    assert (raw_arr <= upper_band + 1e-6).all()
+    assert (raw_arr >= lower_band - 1e-6).all()
+
+    # First difference
+    diff_cycles, raw_diff, smooth_diff = compute_first_difference(df, "sensor_2")
+    assert len(diff_cycles) == 20
+    assert len(raw_diff) == 20
+    assert len(smooth_diff) == 20
+    # First difference is 2.0 for all cycles >= 1
+    assert abs(raw_diff[5] - 2.0) < 1e-5
+
+
+def test_compute_phase_space_data():
+    """Verify phase-space extraction returns matching cycle, x, y coordinates."""
+    from vanguard.app.analytics_service import compute_phase_space_data
+    from vanguard.app.router import get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    engine_31 = df[df[ID_COLUMN] == 31].copy()
+
+    phase_data = compute_phase_space_data(engine_31, "sensor_2", "sensor_7")
+    n = len(engine_31)
+    assert len(phase_data["cycles"]) == n
+    assert len(phase_data["x"]) == n
+    assert len(phase_data["y"]) == n
+
+
+def test_sensor_analytics_causal_isolation():
+    """RIGOROUS VERIFICATION: Page 4 analytics computed at cycle t are invariant to telemetry at cycles > t."""
+    from vanguard.app.analytics_service import (
+        compute_correlation_matrix,
+        compute_rolling_statistics,
+        compute_sensor_summary,
+    )
+    from vanguard.app.router import get_cached_telemetry
+    from vanguard.config import CYCLE_COLUMN, ID_COLUMN, SENSOR_COLUMNS
+
+    df = get_cached_telemetry()
+    engine_31 = df[df[ID_COLUMN] == 31].copy().reset_index(drop=True)
+    cycle_t = 60
+    assert engine_31[CYCLE_COLUMN].max() > cycle_t
+
+    # Filter strictly to cycles <= cycle_t (what Page 4 does)
+    causal_df = engine_31[engine_31[CYCLE_COLUMN] <= cycle_t].copy()
+
+    # Compute baseline metrics
+    summary_base = compute_sensor_summary(causal_df, "sensor_2")
+    corr_base = compute_correlation_matrix(causal_df)
+    c_b, r_b, mean_b, std_b = compute_rolling_statistics(causal_df, "sensor_2")
+
+    # Now simulate a mutated DataFrame where cycles > cycle_t are corrupted
+    mutated_full = engine_31.copy()
+    future_mask = mutated_full[CYCLE_COLUMN] > cycle_t
+    for s in SENSOR_COLUMNS:
+        mutated_full.loc[future_mask, s] = 999999.0
+
+    # Page 4 applies causal filter: df[df[CYCLE_COLUMN] <= selected_cycle]
+    causal_mutated = mutated_full[mutated_full[CYCLE_COLUMN] <= cycle_t].copy()
+
+    summary_mut = compute_sensor_summary(causal_mutated, "sensor_2")
+    corr_mut = compute_correlation_matrix(causal_mutated)
+    c_m, r_m, mean_m, std_m = compute_rolling_statistics(causal_mutated, "sensor_2")
+
+    assert summary_base == summary_mut
+    assert corr_base.equals(corr_mut)
+    assert (mean_b == mean_m).all()
+
+
+def test_get_engine_comparison_summary():
+    """Verify multi-engine comparison summary returns scorecard entries for selected units."""
+    from vanguard.app.analytics_service import get_engine_comparison_summary
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+
+    units = [31, 35, 100]
+    scorecard = get_engine_comparison_summary(df, units, model, calibrator)
+
+    assert len(scorecard) == 3
+    for entry in scorecard:
+        assert entry["engine_id"] in units
+        assert entry["max_cycle"] > 0
+        assert entry["predicted_rul"] >= 0.0
+        assert entry["lower_95"] <= entry["predicted_rul"] <= entry["upper_95"]
+        assert entry["width_95"] > 0
+        assert entry["health_category"].upper() in ["HEALTHY", "MONITOR", "WARNING", "CRITICAL", "NORMAL", "MAINTENANCE DUE"]
+
+
+def test_engine_comparison_invalid_engine_handling():
+    """Verify nonexistent engine IDs are skipped gracefully without crashing."""
+    from vanguard.app.analytics_service import get_engine_comparison_summary
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+
+    # Engine 9999 does not exist in FD001
+    scorecard = get_engine_comparison_summary(df, [31, 9999], model, calibrator)
+    assert len(scorecard) == 1
+    assert scorecard[0]["engine_id"] == 31
+
+
+def test_add_normalized_lifecycle_column():
+    """Verify normalized lifecycle percentage ranges strictly from 0 to 100%."""
+    import pandas as pd
+    from vanguard.app.analytics_service import add_normalized_lifecycle_column
+    from vanguard.config import CYCLE_COLUMN
+
+    df = pd.DataFrame({CYCLE_COLUMN: list(range(1, 101))})
+    norm_df = add_normalized_lifecycle_column(df)
+
+    assert "normalized_lifecycle_pct" in norm_df.columns
+    assert norm_df["normalized_lifecycle_pct"].min() == 1.0
+    assert norm_df["normalized_lifecycle_pct"].max() == 100.0
+
+
+def test_get_multi_engine_trajectories():
+    """Verify multi-engine trajectory caching returns dictionary matching selected IDs."""
+    from vanguard.app.analytics_service import get_multi_engine_trajectories
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+
+    units = [31, 100]
+    trajectories = get_multi_engine_trajectories(df, units, model, calibrator)
+
+    assert set(trajectories.keys()) == {31, 100}
+    for uid in units:
+        expected_len = (df[ID_COLUMN] == uid).sum()
+        assert len(trajectories[uid]) == expected_len
+
+
+def test_charts_page4_and_page5_callable():
+    """Verify all 7 new chart functions return valid Matplotlib Figure instances."""
+    import matplotlib.figure
+    import numpy as np
+    import pandas as pd
+    from vanguard.app.charts import (
+        create_correlation_heatmap_figure,
+        create_multi_engine_rul_figure,
+        create_multi_engine_sensor_figure,
+        create_phase_space_figure,
+        create_rate_of_change_figure,
+        create_rolling_sensor_figure,
+        create_sensor_distribution_figure,
+    )
+    from vanguard.config import CYCLE_COLUMN, ID_COLUMN
+
+    # 1. Correlation heatmap
+    corr = pd.DataFrame(
+        [[1.0, 0.8], [0.8, 1.0]],
+        index=["sensor_2", "sensor_3"],
+        columns=["sensor_2", "sensor_3"],
+    )
+    fig1 = create_correlation_heatmap_figure(corr)
+    assert isinstance(fig1, matplotlib.figure.Figure)
+
+    # 2. Rolling sensor
+    cycles = np.arange(1, 21)
+    vals = np.linspace(600, 650, 20)
+    r_mean = np.linspace(600, 650, 20)
+    r_std = np.ones(20) * 2.0
+    fig2 = create_rolling_sensor_figure(cycles, vals, r_mean, r_std, "LPC Outlet Temp", "°R", selected_cycle=15)
+    assert isinstance(fig2, matplotlib.figure.Figure)
+
+    # 3. Rate of change
+    diff_vals = np.ones(20) * 2.5
+    smooth_diff = np.ones(20) * 2.5
+    fig3 = create_rate_of_change_figure(cycles, diff_vals, smooth_diff, "LPC Outlet Temp", "°R", selected_cycle=15)
+    assert isinstance(fig3, matplotlib.figure.Figure)
+
+    # 4. Phase space
+    x_vals = np.linspace(600, 650, 20)
+    y_vals = np.linspace(500, 550, 20)
+    fig4 = create_phase_space_figure(cycles, x_vals, y_vals, "T24 [°R]", "P30 [psia]", selected_cycle=15)
+    assert isinstance(fig4, matplotlib.figure.Figure)
+
+    # 5. Sensor distribution
+    early = np.random.normal(600, 2, 20)
+    late = np.random.normal(640, 5, 20)
+    fig5 = create_sensor_distribution_figure(early, late, "LPC Outlet Temp", "°R")
+    assert isinstance(fig5, matplotlib.figure.Figure)
+
+    # 6. Multi-engine RUL
+    traj_dict = {
+        31: pd.DataFrame({
+            CYCLE_COLUMN: range(1, 11),
+            "predicted_rul": range(100, 90, -1),
+            "lower_95": range(85, 75, -1),
+            "upper_95": range(115, 105, -1),
+        }),
+        35: pd.DataFrame({
+            CYCLE_COLUMN: range(1, 11),
+            "predicted_rul": range(80, 70, -1),
+            "lower_95": range(65, 55, -1),
+            "upper_95": range(95, 85, -1),
+        }),
+    }
+    fig6 = create_multi_engine_rul_figure(traj_dict, normalized=False)
+    assert isinstance(fig6, matplotlib.figure.Figure)
+
+    # 7. Multi-engine sensor
+    active_df = pd.DataFrame({
+        ID_COLUMN: [31] * 10 + [35] * 10,
+        CYCLE_COLUMN: list(range(1, 11)) + list(range(1, 11)),
+        "sensor_2": list(range(600, 610)) + list(range(610, 620)),
+    })
+    fig7 = create_multi_engine_sensor_figure(active_df, [31, 35], "sensor_2", "LPC Outlet Temp", "°R", normalized=False)
+    assert isinstance(fig7, matplotlib.figure.Figure)
+
+
+

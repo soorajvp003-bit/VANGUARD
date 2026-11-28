@@ -308,7 +308,7 @@ def main() -> None:
         render_page_sensor_analytics(full_trajectory, selected_cycle, selected_sensors)
     elif selected_page_id == PAGE_ENGINE_COMPARISON:
         compare_ids = get_state("compare_engine_ids", [31, 35, 100])
-        render_page_engine_comparison(active_df, compare_ids)
+        render_page_engine_comparison(active_df, compare_ids, model=champion_model, calibrator=conformal_calibrator)
     elif selected_page_id == PAGE_REPORT_GOVERNANCE:
         render_page_report_governance(engine_id, selected_cycle, pred_res)
     else:

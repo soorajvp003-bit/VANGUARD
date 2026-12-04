@@ -846,4 +846,251 @@ def test_charts_page4_and_page5_callable():
     assert isinstance(fig7, matplotlib.figure.Figure)
 
 
+# ==============================================================================
+# 10. STAGE 4 CAUSAL TEST COVERAGE HARDENING
+# ==============================================================================
+
+def _build_deterministic_engine_trajectory(n_cycles: int = 40, engine_id: int = 1):
+    """Construct a deterministic C-MAPSS-schema trajectory for causal isolation tests."""
+    import numpy as np
+    import pandas as pd
+    from vanguard.config import CYCLE_COLUMN, ID_COLUMN, OPERATING_SETTING_COLUMNS, SENSOR_COLUMNS
+
+    cycles = np.arange(1, n_cycles + 1, dtype=int)
+    data = {
+        ID_COLUMN: np.full(n_cycles, engine_id, dtype=int),
+        CYCLE_COLUMN: cycles,
+    }
+    for i, col in enumerate(OPERATING_SETTING_COLUMNS, start=1):
+        data[col] = np.full(n_cycles, 0.001 * i, dtype=float)
+
+    constant_sensors = {"sensor_1", "sensor_5", "sensor_6", "sensor_10", "sensor_16", "sensor_18", "sensor_19"}
+    for idx, s_col in enumerate(SENSOR_COLUMNS, start=1):
+        if s_col in constant_sensors:
+            data[s_col] = np.full(n_cycles, 100.0 + idx, dtype=float)
+        else:
+            # Deterministic nonlinear ramp + harmonic variation so variance and drift are non-zero
+            data[s_col] = (
+                500.0
+                + idx * 10.0
+                + 0.35 * cycles
+                + 0.015 * (cycles ** 2)
+                + np.sin(cycles * (0.2 + 0.03 * idx))
+            )
+    return pd.DataFrame(data)
+
+
+def _corrupt_future_cycles(df, cycle_t: int, extreme_value: float = 999999.0):
+    """Return a copy of df with all sensor observations after cycle_t replaced by extreme_value."""
+    from vanguard.config import CYCLE_COLUMN, SENSOR_COLUMNS
+
+    corrupted = df.copy()
+    future_mask = corrupted[CYCLE_COLUMN] > cycle_t
+    assert future_mask.any(), "Test requires observations strictly after cycle_t."
+    for s_col in SENSOR_COLUMNS:
+        corrupted.loc[future_mask, s_col] = extreme_value
+    return corrupted
+
+
+def test_causal_slicing_helper_excludes_future_cycles():
+    """Verify slice_causal_trajectory retains only cycle <= selected_cycle and rejects future corruption."""
+    from vanguard.app.analytics_service import slice_causal_trajectory
+    from vanguard.config import CYCLE_COLUMN
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    # Shuffled row order should still sort deterministically and drop > cycle_t
+    shuffled_full = full_df.sample(frac=1.0, random_state=42)
+    shuffled_corrupted = corrupted_df.sample(frac=1.0, random_state=42)
+
+    clean_slice = slice_causal_trajectory(shuffled_full, cycle_t)
+    corrupted_slice = slice_causal_trajectory(shuffled_corrupted, cycle_t)
+
+    assert len(clean_slice) == cycle_t
+    assert int(clean_slice[CYCLE_COLUMN].max()) == cycle_t
+    assert clean_slice[CYCLE_COLUMN].is_monotonic_increasing
+    assert clean_slice.equals(corrupted_slice)
+    # Negative control: unfiltered data differs when future cycles are corrupted
+    assert not full_df.equals(corrupted_df)
+
+
+def test_distributional_drift_causal_isolation():
+    """Verify early and late distributional drift windows at cycle t are invariant to future corruption."""
+    import numpy as np
+    from vanguard.app.analytics_service import (
+        compute_sensor_distribution_windows,
+        slice_causal_trajectory,
+    )
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    causal_clean = slice_causal_trajectory(full_df, cycle_t)
+    causal_corrupted = slice_causal_trajectory(corrupted_df, cycle_t)
+
+    early_clean, late_clean = compute_sensor_distribution_windows(causal_clean, "sensor_2")
+    early_corr, late_corr = compute_sensor_distribution_windows(causal_corrupted, "sensor_2")
+
+    assert len(early_clean) == 6  # 24 // 4
+    assert len(late_clean) == 6
+    assert np.array_equal(early_clean, early_corr)
+    assert np.array_equal(late_clean, late_corr)
+
+    # Negative control: if future cycles were accidentally included, late window would change
+    _, late_leaked = compute_sensor_distribution_windows(corrupted_df, "sensor_2")
+    assert not np.array_equal(late_clean, late_leaked)
+
+
+def test_phase_space_causal_isolation():
+    """Verify phase-space x, y, and cycle arrays at cycle t are exactly invariant to future corruption."""
+    import numpy as np
+    from vanguard.app.analytics_service import compute_phase_space_data, slice_causal_trajectory
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    ps_clean = compute_phase_space_data(slice_causal_trajectory(full_df, cycle_t), "sensor_2", "sensor_7")
+    ps_corr = compute_phase_space_data(slice_causal_trajectory(corrupted_df, cycle_t), "sensor_2", "sensor_7")
+
+    assert np.array_equal(ps_clean["cycles"], ps_corr["cycles"])
+    assert np.array_equal(ps_clean["x"], ps_corr["x"])
+    assert np.array_equal(ps_clean["y"], ps_corr["y"])
+
+    # Negative control: unfiltered data includes corrupted future coordinates
+    ps_leaked = compute_phase_space_data(corrupted_df, "sensor_2", "sensor_7")
+    assert not np.array_equal(ps_clean["x"], ps_leaked["x"])
+    assert not np.array_equal(ps_clean["y"], ps_leaked["y"])
+
+
+def test_first_difference_velocity_causal_isolation():
+    """Verify 1st-difference and smoothed velocity arrays at cycle t are invariant to future corruption."""
+    import numpy as np
+    from vanguard.app.analytics_service import compute_first_difference, slice_causal_trajectory
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    c_clean, diff_clean, smooth_clean = compute_first_difference(
+        slice_causal_trajectory(full_df, cycle_t), "sensor_2"
+    )
+    c_corr, diff_corr, smooth_corr = compute_first_difference(
+        slice_causal_trajectory(corrupted_df, cycle_t), "sensor_2"
+    )
+
+    assert np.array_equal(c_clean, c_corr)
+    assert np.array_equal(diff_clean, diff_corr)
+    assert np.array_equal(smooth_clean, smooth_corr)
+
+    # Negative control: unfiltered full run differs after cycle_t
+    _, diff_leaked, smooth_leaked = compute_first_difference(corrupted_df, "sensor_2")
+    assert not np.array_equal(diff_clean, diff_leaked)
+    assert not np.array_equal(smooth_clean, smooth_leaked)
+
+
+def test_rolling_statistics_causal_isolation():
+    """Verify rolling mean and rolling standard deviation at cycle t are invariant to future corruption."""
+    import numpy as np
+    from vanguard.app.analytics_service import compute_rolling_statistics, slice_causal_trajectory
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    c_clean, raw_clean, mean_clean, std_clean = compute_rolling_statistics(
+        slice_causal_trajectory(full_df, cycle_t), "sensor_2", window=10
+    )
+    c_corr, raw_corr, mean_corr, std_corr = compute_rolling_statistics(
+        slice_causal_trajectory(corrupted_df, cycle_t), "sensor_2", window=10
+    )
+
+    assert np.array_equal(c_clean, c_corr)
+    assert np.array_equal(raw_clean, raw_corr)
+    assert np.array_equal(mean_clean, mean_corr)
+    assert np.array_equal(std_clean, std_corr)
+
+    # Causal trailing property + negative control on unsliced corrupted trajectory
+    _, _, mean_full_corr, std_full_corr = compute_rolling_statistics(corrupted_df, "sensor_2", window=10)
+    assert np.array_equal(mean_clean, mean_full_corr[:cycle_t])
+    assert np.array_equal(std_clean, std_full_corr[:cycle_t])
+    assert not np.array_equal(mean_clean, mean_full_corr)
+    assert not np.array_equal(std_clean, std_full_corr)
+
+
+def test_page4_render_causal_isolation_integration(monkeypatch):
+    """Integration test: render_page_sensor_analytics outputs at cycle t are invariant to future corruption."""
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import streamlit as st
+    from vanguard.app.pages.page_4_sensor_analytics import render_page_sensor_analytics
+
+    full_df = _build_deterministic_engine_trajectory(n_cycles=40)
+    cycle_t = 24
+    corrupted_df = _corrupt_future_cycles(full_df, cycle_t)
+
+    def _run_page_capture(traj_df):
+        captured = {"metrics": [], "figures": [], "tables": [], "dataframes": []}
+
+        class _DummyCtx:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        monkeypatch.setattr(st, "markdown", lambda *args, **kwargs: None)
+        monkeypatch.setattr(st, "caption", lambda *args, **kwargs: None)
+        monkeypatch.setattr(st, "info", lambda *args, **kwargs: None)
+        monkeypatch.setattr(st, "warning", lambda *args, **kwargs: None)
+        monkeypatch.setattr(st, "error", lambda *args, **kwargs: None)
+        monkeypatch.setattr(st, "columns", lambda spec: [_DummyCtx() for _ in range(spec if isinstance(spec, int) else len(spec))])
+        monkeypatch.setattr(st, "tabs", lambda labels: [_DummyCtx() for _ in labels])
+        monkeypatch.setattr(st, "multiselect", lambda label, options, default=None, **kwargs: list(default or []))
+        monkeypatch.setattr(st, "selectbox", lambda label, options, index=0, **kwargs: options[index])
+        monkeypatch.setattr(st, "slider", lambda label, min_value, max_value, value, **kwargs: value)
+        monkeypatch.setattr(st, "metric", lambda label, value, delta=None, **kwargs: captured["metrics"].append((label, value, delta)))
+        monkeypatch.setattr(st, "table", lambda df, **kwargs: captured["tables"].append(df.copy()))
+        monkeypatch.setattr(st, "dataframe", lambda df, **kwargs: captured["dataframes"].append(df.copy()))
+        monkeypatch.setattr(st, "pyplot", lambda fig, **kwargs: captured["figures"].append(fig))
+
+        render_page_sensor_analytics(traj_df, selected_cycle=cycle_t, selected_sensors=["sensor_2", "sensor_4"])
+        return captured
+
+    clean_out = _run_page_capture(full_df)
+    corr_out = _run_page_capture(corrupted_df)
+
+    try:
+        assert len(clean_out["metrics"]) == 4
+        assert clean_out["metrics"] == corr_out["metrics"]
+
+        assert len(clean_out["tables"]) == len(corr_out["tables"]) == 1
+        assert clean_out["tables"][0].equals(corr_out["tables"][0])
+
+        assert len(clean_out["dataframes"]) == len(corr_out["dataframes"]) == 1
+        assert clean_out["dataframes"][0].equals(corr_out["dataframes"][0])
+
+        # Verify all 6 rendered Page 4 figures (trends, rolling, velocity, correlation, phase-space, distribution)
+        assert len(clean_out["figures"]) == len(corr_out["figures"]) == 6
+        for fig_a, fig_b in zip(clean_out["figures"], corr_out["figures"]):
+            assert len(fig_a.axes) == len(fig_b.axes)
+            for ax_a, ax_b in zip(fig_a.axes, fig_b.axes):
+                for line_a, line_b in zip(ax_a.lines, ax_b.lines):
+                    assert np.array_equal(line_a.get_xdata(), line_b.get_xdata())
+                    assert np.array_equal(line_a.get_ydata(), line_b.get_ydata())
+                for patch_a, patch_b in zip(ax_a.patches, ax_b.patches):
+                    assert patch_a.get_bbox().bounds == patch_b.get_bbox().bounds
+                for col_a, col_b in zip(ax_a.collections, ax_b.collections):
+                    assert np.array_equal(col_a.get_offsets(), col_b.get_offsets())
+                    if col_a.get_array() is not None and col_b.get_array() is not None:
+                        assert np.array_equal(col_a.get_array(), col_b.get_array())
+    finally:
+        for fig in clean_out["figures"] + corr_out["figures"]:
+            plt.close(fig)
+
+
+
 

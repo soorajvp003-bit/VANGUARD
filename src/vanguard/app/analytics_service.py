@@ -63,6 +63,35 @@ DEFAULT_ANALYTICS_SENSORS = [
 ]
 
 
+def slice_causal_trajectory(
+    full_trajectory: pd.DataFrame,
+    selected_cycle: int,
+) -> pd.DataFrame:
+    """Enforce strict causal isolation by retaining only cycles <= selected_cycle."""
+    return (
+        full_trajectory.loc[full_trajectory[CYCLE_COLUMN] <= selected_cycle]
+        .sort_values(CYCLE_COLUMN)
+        .copy()
+    )
+
+
+def compute_sensor_distribution_windows(
+    df: pd.DataFrame,
+    sensor_col: str,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Split causal sensor values into early (first 25%) and late (final 25%) windows.
+
+    Returns None when fewer than 8 observations are available.
+    """
+    sorted_df = df.sort_values(CYCLE_COLUMN)
+    d_vals = sorted_df[sensor_col].to_numpy(dtype=float)
+    n_pts = len(d_vals)
+    if n_pts < 8:
+        return None
+    split_idx = max(2, n_pts // 4)
+    return d_vals[:split_idx], d_vals[-split_idx:]
+
+
 def get_sensor_display_name(sensor_col: str) -> str:
     """Return formatted display name with physical unit."""
     meta = SENSOR_METADATA.get(sensor_col)

@@ -19,9 +19,11 @@ from vanguard.app.analytics_service import (
     compute_first_difference,
     compute_phase_space_data,
     compute_rolling_statistics,
+    compute_sensor_distribution_windows,
     compute_sensor_summary,
     get_informative_sensors,
     get_sensor_display_name,
+    slice_causal_trajectory,
 )
 from vanguard.app.charts import (
     create_correlation_heatmap_figure,
@@ -54,7 +56,7 @@ def render_page_sensor_analytics(
     total_trajectory_len = int(full_trajectory[CYCLE_COLUMN].max())
 
     # 1. Enforce Strict Causal Temporal Isolation (Zero Future-Cycle Leakage)
-    causal_trajectory = full_trajectory.loc[full_trajectory[CYCLE_COLUMN] <= selected_cycle].sort_values(CYCLE_COLUMN).copy()
+    causal_trajectory = slice_causal_trajectory(full_trajectory, selected_cycle)
     if causal_trajectory.empty:
         st.error(f"No causal observations available at or before cycle {selected_cycle}.")
         return
@@ -287,13 +289,10 @@ def render_page_sensor_analytics(
         )
 
         dist_meta = SENSOR_METADATA.get(dist_sensor, {"name": dist_sensor, "unit": "-"})
-        d_vals = causal_trajectory[dist_sensor].to_numpy(dtype=float)
-        n_pts = len(d_vals)
+        dist_windows = compute_sensor_distribution_windows(causal_trajectory, dist_sensor)
 
-        if n_pts >= 8:
-            split_idx = max(2, n_pts // 4)
-            early_pts = d_vals[:split_idx]
-            late_pts = d_vals[-split_idx:]
+        if dist_windows is not None:
+            early_pts, late_pts = dist_windows
             dist_fig = create_sensor_distribution_figure(early_pts, late_pts, dist_meta["name"], dist_meta["unit"])
             st.pyplot(dist_fig)
         else:

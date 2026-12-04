@@ -1092,5 +1092,281 @@ def test_page4_render_causal_isolation_integration(monkeypatch):
             plt.close(fig)
 
 
+# ==============================================================================
+# 11. STAGE 5: DIAGNOSTIC PDF REPORT & RESEARCH GOVERNANCE TESTS
+# ==============================================================================
+
+def _extract_reportlab_pdf_text(pdf_bytes: bytes) -> str:
+    """Decode ASCII85 + FlateDecode PDF content streams for text inspection."""
+    import base64
+    import re
+    import zlib
+
+    decoded_parts: list[str] = []
+    for match in re.finditer(rb">>\s*stream\r?\n(.*?)endstream", pdf_bytes, re.DOTALL):
+        chunk = match.group(1).strip()
+        if chunk.endswith(b"~>"):
+            try:
+                raw = base64.a85decode(chunk[:-2], ignorechars=b" \r\n\t")
+                dec = zlib.decompress(raw).decode("latin-1", errors="ignore")
+                tokens = [
+                    t.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+                    for t in re.findall(r"\(((?:\\.|[^\\()])*)\)", dec)
+                ]
+                if tokens:
+                    decoded_parts.append(" ".join(tokens))
+            except Exception:
+                continue
+    return "\n".join(decoded_parts)
+
+
+def test_pdf_generation_valid_bytes_sections_and_inference_match():
+    """Verify PDF bytes start with %PDF-, span 5 pages, embed charts, and match inference values."""
+    from datetime import datetime, timezone
+    import re
+    from vanguard.app.inference import predict_engine_cycle, predict_trajectory_history
+    from vanguard.app.pdf_service import REPORT_PROTOTYPE_DISCLAIMER, generate_diagnostic_pdf_bytes
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+    engine_id = 31
+    cycle_t = 125
+    traj = df[df[ID_COLUMN] == engine_id].copy().reset_index(drop=True)
+
+    pred_res = predict_engine_cycle(traj, engine_id, cycle_t, 0.95, model, calibrator)
+    hist_preds = predict_trajectory_history(traj, engine_id, 0.95, model, calibrator)
+
+    pdf_bytes = generate_diagnostic_pdf_bytes(
+        engine_id=engine_id,
+        selected_cycle=cycle_t,
+        pred_res=pred_res,
+        full_trajectory=traj,
+        hist_preds=hist_preds,
+        selected_sensors=["sensor_2", "sensor_4", "sensor_11", "sensor_12"],
+        generated_at=datetime(2026, 12, 4, 0, 0, 0, tzinfo=timezone.utc),
+    )
+
+    assert isinstance(pdf_bytes, bytes)
+    assert pdf_bytes.startswith(b"%PDF-")
+    assert pdf_bytes.rstrip().endswith(b"%%EOF")
+    assert len(re.findall(rb"/Type\s*/Page(?!s)", pdf_bytes)) == 5
+    # Verify embedded PNG chart images exist inside the PDF
+    assert len(re.findall(rb"/Subtype\s*/Image", pdf_bytes)) >= 4
+
+    extracted = _extract_reportlab_pdf_text(pdf_bytes)
+    for expected in [
+        "Executive Diagnostic Summary",
+        "Engine #31",
+        "Cycle 125",
+        f"{pred_res.predicted_rul:.1f}",
+        f"[{pred_res.lower_90:.1f}, {pred_res.upper_90:.1f}]",
+        f"[{pred_res.lower_95:.1f}, {pred_res.upper_95:.1f}]",
+        pred_res.health_category,
+        "Engine Telemetry",
+        "RUL Prediction Trajectory",
+        "Causal Statistical Analytics",
+        "Model Provenance",
+        "150 causal F2 temporal predictors",
+        "Page 5 of 5",
+        "NASA C-MAPSS FD001",
+    ]:
+        assert expected in extracted, f"Missing expected PDF content: {expected!r}"
+    # Verify disclaimer words are present even across line wraps
+    assert "not certified maintenance recommendations" in extracted
+    assert "operational airworthiness decisions" in extracted
+
+
+def test_pdf_table_pagination_and_chart_embedding():
+    """Verify large tables paginate cleanly across A4 pages and charts embed via _figure_to_image."""
+    import io
+    import re
+    import matplotlib.pyplot as plt
+    from reportlab.lib.pagesizes import A4
+    from reportlab.platypus import Image, SimpleDocTemplate
+    from vanguard.app.pdf_service import (
+        CONTENT_WIDTH,
+        MARGIN_BOTTOM,
+        MARGIN_LEFT,
+        MARGIN_RIGHT,
+        MARGIN_TOP,
+        _build_styles,
+        _figure_to_image,
+        _make_table,
+    )
+
+    styles = _build_styles()
+    # Build a 45-row table to force multi-page pagination with repeating header
+    rows = [[f"Row {i}", f"Metric description text for item {i}", f"{i * 1.25:.2f}"] for i in range(1, 46)]
+    tbl = _make_table(
+        headers=["ID", "Specification", "Value"],
+        rows=rows,
+        col_widths=[25 * 2.83465, 100 * 2.83465, CONTENT_WIDTH - 125 * 2.83465],
+        styles=styles,
+    )
+
+    fig, ax = plt.subplots(figsize=(6, 3))
+    ax.plot([1, 2, 3], [10, 20, 15])
+    img = _figure_to_image(fig, width_mm=150.0, max_height_mm=70.0)
+    assert isinstance(img, Image)
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buf,
+        pagesize=A4,
+        leftMargin=MARGIN_LEFT,
+        rightMargin=MARGIN_RIGHT,
+        topMargin=MARGIN_TOP,
+        bottomMargin=MARGIN_BOTTOM,
+    )
+    doc.build([img, tbl])
+    pdf_bytes = buf.getvalue()
+    assert pdf_bytes.startswith(b"%PDF-")
+    assert len(re.findall(rb"/Type\s*/Page(?!s)", pdf_bytes)) >= 2
+    assert len(re.findall(rb"/Subtype\s*/Image", pdf_bytes)) >= 1
+
+
+def test_pdf_graceful_handling_of_empty_or_minimal_analytics():
+    """Verify PDF generation succeeds cleanly when telemetry/history is None, empty, or 1-cycle."""
+    import re
+    from vanguard.app.inference import predict_engine_cycle
+    from vanguard.app.pdf_service import generate_diagnostic_pdf_bytes
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import CYCLE_COLUMN, ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+    traj = df[df[ID_COLUMN] == 100].copy().reset_index(drop=True)
+    pred_at_1 = predict_engine_cycle(traj, 100, 1, 0.90, model, calibrator)
+
+    # Case A: None trajectory and None history
+    pdf_none = generate_diagnostic_pdf_bytes(
+        engine_id=100,
+        selected_cycle=1,
+        pred_res=pred_at_1,
+        full_trajectory=None,
+        hist_preds=None,
+        selected_sensors=[],
+    )
+    assert pdf_none.startswith(b"%PDF-")
+    assert len(re.findall(rb"/Type\s*/Page(?!s)", pdf_none)) == 5
+    txt_none = _extract_reportlab_pdf_text(pdf_none)
+    assert "TELEMETRY DATA UNAVAILABLE" in txt_none
+    assert "INSUFFICIENT HISTORY FOR STATISTICAL ANALYTICS" in txt_none
+
+    # Case B: Single-cycle trajectory (< 2 cycles)
+    one_cycle_traj = traj[traj[CYCLE_COLUMN] == 1].copy()
+    pdf_single = generate_diagnostic_pdf_bytes(
+        engine_id=100,
+        selected_cycle=1,
+        pred_res=pred_at_1,
+        full_trajectory=one_cycle_traj,
+        hist_preds=None,
+        selected_sensors=["sensor_2"],
+    )
+    assert pdf_single.startswith(b"%PDF-")
+    txt_single = _extract_reportlab_pdf_text(pdf_single)
+    assert "INSUFFICIENT HISTORY FOR STATISTICAL ANALYTICS" in txt_single
+
+
+def test_pdf_invalid_inputs_raise_value_error():
+    """Verify invalid engine ID, cycle, None prediction, or mismatched PredictionResult fail safely."""
+    from vanguard.app.inference import predict_engine_cycle
+    from vanguard.app.pdf_service import generate_diagnostic_pdf_bytes
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+    traj = df[df[ID_COLUMN] == 31].copy().reset_index(drop=True)
+    pred_res = predict_engine_cycle(traj, 31, 50, 0.95, model, calibrator)
+
+    with pytest.raises(ValueError, match="Invalid engine_id"):
+        generate_diagnostic_pdf_bytes(0, 50, pred_res)
+
+    with pytest.raises(ValueError, match="Invalid selected_cycle"):
+        generate_diagnostic_pdf_bytes(31, -5, pred_res)
+
+    with pytest.raises(ValueError, match="PredictionResult"):
+        generate_diagnostic_pdf_bytes(31, 50, None)  # type: ignore[arg-type]
+
+    with pytest.raises(ValueError, match="does not match"):
+        generate_diagnostic_pdf_bytes(35, 50, pred_res)
+
+
+def test_page6_report_download_and_regeneration_integration(monkeypatch):
+    """Verify Page 6 generate/download controls and automatic invalidation on engine/cycle change."""
+    import streamlit as st
+    from vanguard.app.inference import predict_engine_cycle, predict_trajectory_history
+    from vanguard.app.pages.page_6_report_governance import render_page_report_governance
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+    traj31 = df[df[ID_COLUMN] == 31].copy().reset_index(drop=True)
+    pred31_c80 = predict_engine_cycle(traj31, 31, 80, 0.95, model, calibrator)
+    hist31 = predict_trajectory_history(traj31, 31, 0.95, model, calibrator)
+
+    downloads: list[dict] = []
+
+    class _DummyCtx:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def _mock_streamlit(click_generate: bool):
+        downloads.clear()
+        monkeypatch.setattr(st, "markdown", lambda *a, **k: None)
+        monkeypatch.setattr(st, "caption", lambda *a, **k: None)
+        monkeypatch.setattr(st, "info", lambda *a, **k: None)
+        monkeypatch.setattr(st, "success", lambda *a, **k: None)
+        monkeypatch.setattr(st, "error", lambda *a, **k: None)
+        monkeypatch.setattr(st, "metric", lambda *a, **k: None)
+        monkeypatch.setattr(st, "table", lambda *a, **k: None)
+        monkeypatch.setattr(st, "dataframe", lambda *a, **k: None)
+        monkeypatch.setattr(st, "spinner", lambda *a, **k: _DummyCtx())
+        monkeypatch.setattr(st, "expander", lambda *a, **k: _DummyCtx())
+        monkeypatch.setattr(st, "columns", lambda spec: [_DummyCtx() for _ in range(spec if isinstance(spec, int) else len(spec))])
+        monkeypatch.setattr(st, "button", lambda *a, **k: click_generate)
+        monkeypatch.setattr(
+            st,
+            "download_button",
+            lambda label, data, file_name, mime, **k: downloads.append(
+                {"label": label, "data": data, "file_name": file_name, "mime": mime}
+            ),
+        )
+
+    # 1. Click Generate Diagnostic PDF for Engine 31, Cycle 80
+    _mock_streamlit(click_generate=True)
+    render_page_report_governance(31, 80, pred31_c80, full_trajectory=traj31, hist_preds=hist31, selected_sensors=["sensor_2", "sensor_4"])
+
+    assert len(downloads) == 1
+    assert downloads[0]["mime"] == "application/pdf"
+    assert downloads[0]["file_name"] == "vanguard_engine_31_cycle_80_diagnostic_dossier.pdf"
+    assert downloads[0]["data"].startswith(b"%PDF-")
+
+    # 2. Switch to Cycle 90 without clicking generate -> cached Engine 31 Cycle 80 PDF must invalidate
+    pred31_c90 = predict_engine_cycle(traj31, 31, 90, 0.95, model, calibrator)
+    _mock_streamlit(click_generate=False)
+    render_page_report_governance(31, 90, pred31_c90, full_trajectory=traj31, hist_preds=hist31, selected_sensors=["sensor_2", "sensor_4"])
+
+    assert len(downloads) == 0
+    assert st.session_state.get("pdf_report_bytes") is None
+    assert st.session_state.get("pdf_report_stale_notice") is True
+
+    # 3. Click Generate again for Cycle 90 -> new valid PDF is downloadable
+    _mock_streamlit(click_generate=True)
+    render_page_report_governance(31, 90, pred31_c90, full_trajectory=traj31, hist_preds=hist31, selected_sensors=["sensor_2", "sensor_4"])
+
+    assert len(downloads) == 1
+    assert downloads[0]["file_name"] == "vanguard_engine_31_cycle_90_diagnostic_dossier.pdf"
+    assert f"Cycle 90" in _extract_reportlab_pdf_text(downloads[0]["data"])
+
+
+
 
 

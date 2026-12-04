@@ -310,7 +310,15 @@ def main() -> None:
         compare_ids = get_state("compare_engine_ids", [31, 35, 100])
         render_page_engine_comparison(active_df, compare_ids, model=champion_model, calibrator=conformal_calibrator)
     elif selected_page_id == PAGE_REPORT_GOVERNANCE:
-        render_page_report_governance(engine_id, selected_cycle, pred_res)
+        render_page_report_governance(
+            engine_id,
+            selected_cycle,
+            pred_res,
+            full_trajectory=full_trajectory,
+            hist_preds=hist_preds,
+            selected_sensors=selected_sensors,
+            dataset_label=telemetry_source,
+        )
     else:
         render_page_fleet_overview(active_df)
 

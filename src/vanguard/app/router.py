@@ -299,7 +299,14 @@ def main() -> None:
 
     # 6. Route Execution to Dedicated Page Renderer
     if selected_page_id == PAGE_FLEET_OVERVIEW:
-        render_page_fleet_overview(active_df)
+        render_page_fleet_overview(
+            active_df,
+            engine_id=engine_id,
+            selected_cycle=selected_cycle,
+            pred_res=pred_res,
+            full_trajectory=full_trajectory,
+            selected_sensors=selected_sensors,
+        )
     elif selected_page_id == PAGE_TURBOFAN_VISUALIZER:
         render_page_turbofan_visualizer(engine_id, selected_cycle, max_cycle, conf_level, pred_res)
     elif selected_page_id == PAGE_TRAJECTORY_REPLAY:

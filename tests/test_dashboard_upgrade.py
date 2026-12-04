@@ -1367,6 +1367,77 @@ def test_page6_report_download_and_regeneration_integration(monkeypatch):
     assert f"Cycle 90" in _extract_reportlab_pdf_text(downloads[0]["data"])
 
 
+# ==============================================================================
+# 12. STAGE 6: END-TO-END SIX-PAGE VERIFICATION & RELEASE READINESS TESTS
+# ==============================================================================
+
+def test_page1_fleet_overview_engine_cycle_snapshot(monkeypatch):
+    """Verify Page 1 renders fleet KPIs plus active engine/cycle RUL, 90/95% CIs, and sensor summary."""
+    import streamlit as st
+    from vanguard.app.inference import predict_engine_cycle
+    from vanguard.app.pages.page_1_fleet_overview import render_page_fleet_overview
+    from vanguard.app.router import get_cached_models, get_cached_telemetry
+    from vanguard.config import ID_COLUMN
+
+    df = get_cached_telemetry()
+    model, calibrator = get_cached_models()
+    traj31 = df[df[ID_COLUMN] == 31].copy().reset_index(drop=True)
+    pred31 = predict_engine_cycle(traj31, 31, 125, 0.95, model, calibrator)
+
+    captured_metrics: list[tuple] = []
+    captured_dfs: list = []
+
+    class _DummyCtx:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(st, "markdown", lambda *a, **k: None)
+    monkeypatch.setattr(st, "columns", lambda spec: [_DummyCtx() for _ in range(spec if isinstance(spec, int) else len(spec))])
+    monkeypatch.setattr(st, "metric", lambda label, value, delta=None, **k: captured_metrics.append((label, value, delta)))
+    monkeypatch.setattr(st, "dataframe", lambda frame, **k: captured_dfs.append(frame.copy()))
+
+    # Backward-compatible 1-arg call
+    render_page_fleet_overview(df)
+    assert len(captured_metrics) == 4
+
+    # Full call with active engine and cycle
+    captured_metrics.clear()
+    captured_dfs.clear()
+    render_page_fleet_overview(
+        df,
+        engine_id=31,
+        selected_cycle=125,
+        pred_res=pred31,
+        full_trajectory=traj31,
+        selected_sensors=["sensor_2", "sensor_4", "sensor_11", "sensor_12"],
+    )
+
+    labels = [m[0] for m in captured_metrics]
+    assert "Selected Engine / Cycle" in labels
+    assert "90% Conformal Interval" in labels
+    assert "95% Conformal Interval" in labels
+    assert "Feature Schema" in labels
+    # Sensor summary dataframe + telemetry preview dataframe
+    assert len(captured_dfs) == 2
+    assert "Channel" in captured_dfs[0].columns
+    assert list(captured_dfs[0]["Channel"]) == ["SENSOR_2", "SENSOR_4", "SENSOR_11", "SENSOR_12"]
+
+
+def test_missing_asset_paths_raise_understandable_errors():
+    """Verify missing model or calibrator checkpoints fail loudly with clear FileNotFoundError."""
+    from vanguard.app.inference import load_champion_model, load_conformal_calibrator
+
+    with pytest.raises(FileNotFoundError, match="Champion model checkpoint missing"):
+        load_champion_model("models/does_not_exist_model.joblib")
+
+    with pytest.raises(FileNotFoundError, match="Conformal calibrator checkpoint missing"):
+        load_conformal_calibrator("models/does_not_exist_calibrator.joblib")
+
+
+
 
 
 

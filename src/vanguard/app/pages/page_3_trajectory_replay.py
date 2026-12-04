@@ -286,7 +286,7 @@ def render_page_trajectory_replay(
 
     st.caption(
         "Blue shaded band and solid cyan line represent causal historical observations available up to cycle t. "
-        "Dashed gray line represents retrospective ground-truth reference context (cycles > t), strictly isolated "
+        "Dashed gray line represents retrospective future model predictions (cycles > t, not ground truth), strictly isolated "
         "from inference at cycle t."
     )
 
@@ -315,8 +315,8 @@ def render_page_trajectory_replay(
         <div style="background-color: #0b1329; border: 1px solid #1e3a8a; border-left: 4px solid #3b82f6; 
                     padding: 8px 14px; border-radius: 4px; margin-top: 10px; font-size: 0.8rem; color: #93c5fd;">
             🔒 <strong>Strict Causal Isolation Guarantee:</strong> Feature generation for cycle <code>t = {selected_cycle}</code> 
-            utilizes exclusively observed telemetry records {{{{X_τ}}}}_{{τ=1}}^{{{selected_cycle}}}. 
-            All sensor readings from future cycles (<code>τ &gt; {selected_cycle}</code>) are mathematically and programmatically excluded.
+            utilizes exclusively observed telemetry records <code>X<sub>1</sub> &hellip; X<sub>{selected_cycle}</sub></code>. 
+            All sensor readings from future cycles (<code>&tau; &gt; {selected_cycle}</code>) are mathematically and programmatically excluded.
         </div>
         """,
         unsafe_allow_html=True,

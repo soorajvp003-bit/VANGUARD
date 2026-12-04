@@ -1,157 +1,139 @@
-# VANGUARD — Turbofan Predictive Maintenance MVP Demonstration Guide
+# VANGUARD — Technical & Internship Demonstration Guide
 
 **Project:** VANGUARD — Intelligent Predictive Maintenance and Early Failure Detection  
-**Target Milestone:** Accelerated Internship-Ready Demonstration (November 29, 2026)  
-**Dataset:** NASA C-MAPSS Turbofan Degradation Benchmark (FD001)  
-**Application Type:** Streamlit Industrial Health Intelligence Dashboard  
+**Dataset:** NASA C-MAPSS FD001 Simulated Turbofan Benchmark  
+**Application Architecture:** Six-Page Streamlit Aerospace Command Centre + ReportLab A4 PDF Dossier  
 
 ---
 
-## 1. System Architecture Diagram
+## 1. System Architecture Overview
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   VANGUARD SYSTEM ARCHITECTURE                                  │
-└─────────────────────────────────────────────────────────────────────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │   NASA C-MAPSS FD001 Telemetry    │
-                                 │     (data/raw/CMAPSS/test_FD001)  │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │    Existing Data Loader Layer     │
-                                 │   (vanguard.data.loader.load_*)   │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │ Causal Temporal Feature Pipeline  │
-                                 │  • Leakage-safe history slicing   │
-                                 │  • 5, 10, 20-cycle rolling windows│
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │      150 F2 Predictor Matrix      │
-                                 │ • 3 Settings + 21 Raw Sensors     │
-                                 │ • 63 Rolling Means + 63 Slopes    │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │   Frozen Phase 7 XGBoost Champion │
-                                 │    (Median Imputer + Regressor)   │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │    Continuous Predicted RUL (ŷ)   │
-                                 │     (Physical lower clipping >=0) │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │ Frozen Phase 8.2 Conformal Calibr.│
-                                 │ • Locally-Adaptive Heteroscedastic│
-                                 │ • 90% & 95% Marginal Coverage CIs │
-                                 └───────────────────────────────────┘
-                                                  │
-                                                  ▼
-                                 ┌───────────────────────────────────┐
-                                 │  Interactive Streamlit Dashboard  │
-                                 │ • Fleet Browser & Cycle Scrubber  │
-                                 │ • Real-Time RUL & Conformal Gauge │
-                                 │ • Sensor Time Series Trends       │
-                                 └───────────────────────────────────┘
+```text
+NASA C-MAPSS FD001 Telemetry (Built-in 100 Test Units / Custom CSV Upload)
+   │
+   ▼
+Causal Data Slicing (time_in_cycles <= selected_cycle)
+   │
+   ▼
+150 F2 Causal Temporal Features (3 Op Settings + 21 Raw + 63 Rolling Means + 63 Slopes)
+   │
+   ▼
+Frozen Phase 7 XGBoost Champion  ──►  Continuous Predicted RUL (>= 0) & Health Category
+   │
+   ▼
+Frozen Phase 8.2 Conformal Calibrator  ──►  90% & 95% Locally-Adaptive Intervals
+   │
+   ▼
+Six-Page Command Centre (`router.py` + `state.py`)
+   1. Fleet Overview       | 2. 3D Visualizer      | 3. Trajectory & Replay
+   4. Sensor Analytics     | 5. Fleet Comparison   | 6. Reports & Governance (PDF)
 ```
 
 ---
 
-## 2. Environment Setup & Launch Instructions
-
-### 2.1 Prerequisites
-* Python 3.11+
-* Active project virtual environment (`.venv`)
-
-### 2.2 Quickstart Launch (One Command)
-From the repository root:
+## 2. Quickstart Installation & Launch (Windows PowerShell)
 
 ```powershell
-# Windows PowerShell
+# 1. Activate project virtual environment (or create fresh .venv)
 .\.venv\Scripts\Activate.ps1
+
+# 2. Ensure core & application dependencies (including reportlab) are installed
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
+
+# 3. Launch the Streamlit application
 streamlit run app.py
 ```
 
-```bash
-# Linux / macOS
-source .venv/bin/activate
-streamlit run app.py
-```
-
-The application will launch locally at:
-**`http://localhost:8501`**
+Open **`http://localhost:8501`** in any modern web browser.  
+*(Optional: Toggle **`Presentation Mode`** in the left sidebar to declutter chrome for executive briefings.)*
 
 ---
 
-## 3. Recommended Demonstration Walkthrough
+## 3. Nine-Step Demonstration Walkthrough
 
-For an impactful, highly professional technical demonstration, follow this 4-step workflow:
+Follow this structured sequence during an internship interview or technical review:
 
-### Step 1: Fleet Inventory & Nominal State
-1. Launch the dashboard. The application loads the built-in **NASA C-MAPSS FD001** fleet ($N=100$ engines, $13,096$ operating cycles).
-2. Under **Curated Fleet Scenarios**, select **`Unit 100 — Early-Life Healthy Operation`**.
-3. Point out the **Nominal (Green)** status badge and RUL estimate (>120 cycles).
-4. Note the wide conformal uncertainty band: early in an engine's life, physical degradation has barely manifested, so statistical uncertainty is naturally higher—a key advantage of VANGUARD's locally-adaptive conformal model.
+### Step 1 — Launch the Application
+1. Run `streamlit run app.py` and open `http://localhost:8501`.
+2. Note the dark industrial **AEROSPACE COMMAND CENTRE** sidebar with six navigation modules and built-in **NASA C-MAPSS FD001** telemetry (`100` engines, `13,096` operating cycles).
+3. Optionally demonstrate **Upload Custom Telemetry (CSV)** error handling or valid CSV ingestion.
 
-### Step 2: Time-Scrubbing Degradation Progression
-1. With Unit 100 or Unit 35 selected, use the **Operating Cycle Slider** to scrub from cycle 20 forward to cycle 120.
-2. Observe the predicted RUL smoothly decline in real time.
-3. Switch to the **`Sensor Intelligence`** tab to show accelerated drift in critical channels:
-   - **`sensor_2`** (Low-Pressure Compressor outlet temperature) rising steadily.
-   - **`sensor_4`** (Low-Pressure Turbine outlet temperature) increasing.
-   - **`sensor_11`** (High-Pressure Compressor outlet static pressure) drifting upward.
+### Step 2 — Select an Engine
+1. Remain on **Page 1 (`🌐 Fleet Overview`)**.
+2. Point out the fleet-wide KPI ribbon (`100 engines`, `13,096 cycles`, `max 303 cycles`, `median 133 cycles`).
+3. Under **Curated Fleet Scenarios**, select **`Unit 100 — Early-Life Healthy Operation`** (nominal baseline), then contrast with **`Unit 31 — Critical Terminal Imminent (Late Life)`**.
 
-### Step 3: Imminent Terminal Failure Diagnostics
-1. Under **Curated Fleet Scenarios**, select **`Unit 31 — Critical Terminal Imminent (Late Life)`**.
-2. Notice the automatic alert status: **`CRITICAL (Red)`** ($\hat{y} \le 15$ cycles).
-3. Switch to the **`Conformal Uncertainty`** tab:
-   - The conformal prediction interval tightens dramatically near failure ($[L, U]$ width shrinks).
-   - Illustrates finite-sample conformal uncertainty bounds: under the nominal 95% marginal coverage level, the interval $[L, U]$ reflects calibrated prediction bounds on the benchmark test set. Note: Conformal intervals provide statistical coverage under exchangeability/calibration assumptions, rather than validated real-world maintenance dispatch thresholds or operational safety guarantees.
+### Step 3 — Explore RUL & Conformal Uncertainty Estimates
+1. On Page 1, review the **Active Engine Command Snapshot** card:
+   - Point Predicted RUL (clipped $\ge 0$), illustrative Health Category (`Nominal`, `Caution`, `Warning`, `Critical`), and both `90%` and `95%` conformal interval cards.
+2. Adjust the **Operating Cycle** slider and toggle **Conformal Confidence Level (`95%` vs `90%`)** to show predictions, intervals, and the causal sensor summary table updating in real time.
+3. Explain why conformal intervals are wide in early life (high uncertainty before wear manifests) and tighten near terminal failure.
 
-### Step 4: Model Transparency & Research Governance
-1. Navigate to the **`Model & Governance`** tab.
-2. Review the technical architecture: XGBoost champion, 150 continuous features, median imputer, and calibration on 4,070 validation cycles.
-3. Highlight the research governance disclaimers: explains that VANGUARD adheres to strict preregistration boundaries, that Phase 8.6 is under review, and that simulation results are not certified for flight-critical avionics.
+### Step 4 — Inspect the 3D Turbofan Visualization
+1. Navigate to **Page 2 (`✈️ 3D Visualizer`)**.
+2. Demonstrate mouse **orbit** (left-drag), **pan** (right-drag), and **zoom** (scroll), plus toolbar controls:
+   - Casing cutaway modes (`90°`, `180°`, `Full`, `Off`).
+   - Component spotlighting (`Fan`, `LPC`, `HPC`, `Combustor`, `HPT`, `LPT`, `Exhaust`).
+   - Pause/Play rotor animation, Airflow toggle, and **Reset View** (plus `Reduced Motion` accessibility support).
+3. Explicitly state the scientific safeguard: *this is an illustrative engineering visualization for spatial orientation, not a validated physical digital twin or CAD thermal map.*
+
+### Step 5 — Replay Historical Degradation
+1. Navigate to **Page 3 (`⏱️ Trajectory & Replay`)** with **Unit 31** active.
+2. Use the transport controls (**`First`**, **`Step -1`**, **`Play Replay`**, **`Step +1`**, **`Last`**, and playback speeds `0.5x`–`5x`) or scrub the cycle slider to `Cycle 125` and `Cycle 196`.
+3. Highlight:
+   - Lifecycle degradation milestones (`Nominal -> Caution -> Warning -> Critical`).
+   - Visual distinction between the solid cyan **Causal History ($\le t$)** and the dashed gray **Future Model Predictions (Retrospective Context)** ($> t$, not ground truth).
+   - **Strict causal isolation**: observations after cycle $t$ never enter the 150-feature vector at cycle $t$.
+
+### Step 6 — Explore Deep Sensor Analytics
+1. Navigate to **Page 4 (`🔬 Sensor Analytics`)**.
+2. Select multiple variable channels (e.g., `sensor_2` [T24], `sensor_4` [T50], `sensor_11` [Ps30], `sensor_12` [phi]) and inspect baseline drift KPIs.
+3. Walk through the four forensic tabs (all restricted to `cycles <= t`):
+   - **Rolling Volatility & Velocity:** trailing 15-cycle rolling mean $\pm 2\sigma$ bounds and discrete 1st-difference velocity.
+   - **Cross-Sensor Correlation Matrix:** Pearson correlation heatmap & top coupled pairs table.
+   - **State-Space Phase Trajectory:** 2D dynamic trajectory (`T24` vs `P30`) colored along cycle progression.
+   - **Distributional Drift Profiles:** early-life (`first 25%`) vs. late-life (`final 25% up to t`) empirical histograms.
+4. Emphasize that statistical correlation does not establish physical causation or isolated mechanical failure diagnosis.
+
+### Step 7 — Compare Multiple Engines
+1. Navigate to **Page 5 (`⚖️ Fleet Comparison`)**.
+2. Select units **`31, 35, 81, 100`** to compare terminal RUL cards, 95% conformal bounds, and health categories side by side.
+3. Toggle **Trajectory Alignment Coordinate** between:
+   - **Absolute Operating Cycles (`time_in_cycles`)**, and
+   - **Normalized Lifecycle Elapsed (`% of T_max`)**, pointing out the explicit disclaimer that normalized lifecycle comparison is strictly a retrospective descriptive research tool ($T_{\max}$ is unknown online).
+4. Inspect the common sensor channel overlay and the **Fleet Comparative Diagnostic Scorecard** table.
+
+### Step 8 — Generate and Download a Diagnostic PDF
+1. Navigate to **Page 6 (`📋 Reports & Governance`)** for **Engine 31** at **Cycle 125** (or current selection).
+2. Review the Pre-Export Summary and the 5-Page A4 Layout preview table.
+3. Click **`📥 Generate Diagnostic PDF`**, wait for the green readiness confirmation (`~880 KB`), and click **`⬇️ Download Diagnostic PDF`**.
+4. Open the downloaded `vanguard_engine_31_cycle_125_diagnostic_dossier.pdf` and walk through all 5 pages:
+   - Page 1: Executive Diagnostic Summary & prototype disclaimer.
+   - Page 2: Causal Engine Telemetry table & trend curves.
+   - Page 3: RUL Trajectory, 90%/95% conformal gauge & checkpoints.
+   - Page 4: Rolling volatility, correlation heatmap & coupled pairs.
+   - Page 5: Model provenance, 150-feature schema & airworthiness notice.
+5. Change the cycle or engine in the sidebar to demonstrate automatic stale-PDF invalidation and regeneration safety.
+
+### Step 9 — Explain Research Provenance & Governance Boundaries
+1. Stay on the lower half of **Page 6 (`Research Governance, Artifact Provenance & Protocol Status`)**.
+2. Summarize:
+   - **Frozen Artifacts:** Phase 7 XGBoost champion + Phase 8.2 conformal calibrator (calibrated on 20 held-out Phase 2 validation engines / 4,070 cycles; zero test label leakage or retraining).
+   - **Phase 8.5 Status:** `CLOSED_WITH_QUALIFICATIONS` (Track A execution integrity certified; Track B monotonicity criteria failed while terminal precision `CRIT-8.5.2` passed).
+   - **Phase 8.6 & Phase 9:** Phase 8.6 experimental execution remains **unauthorized (embargo active)**; Phase 9 has **not started**.
+   - **Non-Airworthiness Boundary:** VANGUARD is a research and educational prototype evaluated on simulated FD001 data, not a certified operational maintenance system.
 
 ---
 
-## 4. Key Scientific & Technical Concepts
+## 4. Verification Commands
 
-### 4.1 150 Causal F2 Features
-All rolling means and rolling slopes over windows of 5, 10, and 20 operating cycles are calculated strictly from past and current cycles ($t' \le t$). No future sensor readings leak into inference.
-
-### 4.2 Locally-Adaptive Conformal Prediction
-Standard neural networks and regression models output single-point estimates that can be dangerously misleading near mechanical failure. VANGUARD applies **finite-sample distribution-free conformal calibration**:
-$$\sigma(\hat{y}) = \max(5.0, 0.19107 \cdot \hat{y} + 1.2648)$$
-$$\hat{C}_{0.95}(\hat{y}) = [\max(0, \hat{y} - 2.3074 \cdot \sigma(\hat{y})), \; \hat{y} + 2.3074 \cdot \sigma(\hat{y})]$$
-This targets nominal 95% marginal coverage without assuming Gaussian errors; empirical coverage across sequential trajectories exhibits life-stage variation as analyzed in Phase 8.2 (with empirical coverage on test set trajectories documented in the research audit).
-
----
-
-## 5. Automated Verification & Testing
-
-Verify that all application inference components and existing regression tests pass:
+Run the full automated verification suite prior to any demonstration:
 
 ```powershell
-python -m pytest tests/test_dashboard_inference.py -v
-```
+# Complete repository test suite (loaders, features, models, UQ, and all 6 dashboard stages)
+python -m pytest -v
 
-This test suite explicitly verifies:
-- Champion model and calibrator loading.
-- Exact 150 F2 feature count and column ordering.
-- Zero future-cycle leakage.
-- Prediction determinism and physical lower-bound clipping.
-- Exact numerical match with the frozen Phase 8.5 sealed predictions.
+# Dashboard upgrade & causal isolation tests
+python -m pytest tests/test_dashboard_upgrade.py -v
+```

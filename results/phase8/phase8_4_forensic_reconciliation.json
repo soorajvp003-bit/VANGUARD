@@ -1,0 +1,189 @@
+{
+  "audit_metadata": {
+    "audit_phase": "Phase 8.4 \u2014 Sensor Robustness and Perturbation Stress Testing",
+    "audit_scope": "Phase 8.4 Implementation, Empirical Verification, and Documentation",
+    "audit_date": "2026-11-06",
+    "auditor_role": "Independent Senior ML Research Auditor, Statistical Validation Specialist, and Experimental Reproducibility Engineer",
+    "verdict": "CONDITIONALLY CERTIFIED"
+  },
+  "gate_verdicts": {
+    "CRIT-8.4.1 (Immutability Protection)": {
+      "verdict": "INDEPENDENTLY CERTIFIED",
+      "rationale": "All 38 historical baseline artifacts, champion model binary (SHA-256 9a440c6c...), and raw CMAPSS data files verified bit-for-bit with 0 mismatches. 0 bytes written to raw data files."
+    },
+    "CRIT-8.4.2 (Noise Resilience)": {
+      "verdict": "INDEPENDENTLY CERTIFIED",
+      "rationale": "Under kappa=0.10*sigma across 10 random seeds, mean test RMSE degradation is +0.95% (29.3682 c), comfortably below the 10.0% threshold and 32.00 c ceiling."
+    },
+    "CRIT-8.4.3 (Missingness Resilience)": {
+      "verdict": "INDEPENDENTLY CERTIFIED",
+      "rationale": "Zero runtime exceptions caught across 50 stochastic evaluations (10 seeds across rho in {1%, 5%, 10%, 20%, 30%}). Mean RMSE degradation is +0.05% at 5% packet loss and +3.19% at 10%."
+    },
+    "CRIT-8.4.4 (Sensor Ranking Alignment)": {
+      "verdict": "CONDITIONALLY CERTIFIED",
+      "rationale": "Criterion is mathematically verified on the validation cohort (Units 81-100, 4,070 run-to-failure cycles) where sensor_21 (+25.56%, Rank 1) and sensor_4 (+25.01%, Rank 2) confirm SHAP and permutation importance findings. However, on the test set terminal points (100 engines), sensor_21 improves RMSE by -9.72% due to early-truncation outlier mechanics. Certification is conditional on explicitly qualifying the validation evaluation scope and documenting the dual-population discrepancy."
+    }
+  },
+  "audit_a_sensor_dropout_reconciliation": {
+    "svi_formula": "SVI_s = (RMSE_ablated - RMSE_base) / RMSE_base * 100%",
+    "validation_cohort": {
+      "engine_units": "Units 81-100",
+      "cycle_count": 4070,
+      "base_rmse": 27.531234,
+      "top_sensors": [
+        {
+          "rank": 1,
+          "sensor": "sensor_21",
+          "rmse": 34.566913,
+          "pct_delta": 25.555259,
+          "abs_delta": 7.035678
+        },
+        {
+          "rank": 2,
+          "sensor": "sensor_4",
+          "rmse": 34.415647,
+          "pct_delta": 25.005825,
+          "abs_delta": 6.884412
+        },
+        {
+          "rank": 3,
+          "sensor": "sensor_14",
+          "rmse": 32.872652,
+          "pct_delta": 19.401303,
+          "abs_delta": 5.341418
+        }
+      ],
+      "constant_sensors_pct_delta": 0.0
+    },
+    "test_set_terminal": {
+      "engine_units": "Units 1-100",
+      "cycle_count": 100,
+      "base_rmse": 29.091304,
+      "top_sensors_median_dropout": [
+        {
+          "sensor": "sensor_4",
+          "rmse": 36.414254,
+          "pct_delta": 25.172302,
+          "abs_delta": 7.322951
+        },
+        {
+          "sensor": "sensor_13",
+          "rmse": 34.693802,
+          "pct_delta": 19.258327,
+          "abs_delta": 5.602498
+        },
+        {
+          "sensor": "sensor_9",
+          "rmse": 33.553342,
+          "pct_delta": 15.338048,
+          "abs_delta": 4.462038
+        },
+        {
+          "sensor": "sensor_21",
+          "rmse": 26.263349,
+          "pct_delta": -9.720962,
+          "abs_delta": -2.827955
+        }
+      ]
+    },
+    "mathematical_root_cause_for_sensor_21_anomaly": {
+      "explanation": "In the 100 test engines, several healthy engines were truncated early (e.g. Engine 78 with true RUL=107, Engine 15 with true RUL=83, Engine 23 with true RUL=113). In clean baseline, because sensor_21 is at its healthy early-life plateau, trees output high predictions (~155-197 cycles), overestimating true RUL by +50 to +84 cycles. Substituting training median (~8.42) lowers the sensor_21 input to its lifecycle mid-point, pulling predictions down by 20-40 cycles. For early-life engines with severe positive error, pulling predictions down dramatically shrinks squared error (saving 4265 SE on Engine 78, 4223 SE on Engine 15, 3624 SE on Engine 23). This ~15,000 reduction in sum of squared errors overwhelms late-life error increases across the 100 engines, artificially lowering test RMSE by -9.72%."
+    }
+  },
+  "audit_b_feature_dimension_reconciliation": {
+    "total_model_inputs": 150,
+    "rolling_features_count": 126,
+    "breakdown": {
+      "operating_settings": 3,
+      "raw_sensors": 21,
+      "rolling_mean_features": 63,
+      "rolling_slope_features": 63
+    },
+    "reconciliation_verdict": "CONSISTENT",
+    "clarification": "126 refers strictly to the engineered rolling temporal features (21 sensors * 3 windows * 2 statistics: mean and slope). 150 refers to the total model input feature vector (126 rolling + 21 raw sensors + 3 operating settings). There is zero code or dimension discrepancy."
+  },
+  "audit_c_test_count_reconciliation": {
+    "total_test_suites_files": 15,
+    "total_test_functions_collected": 117,
+    "total_test_functions_passed": 117,
+    "total_test_functions_failed": 0,
+    "total_test_functions_skipped": 0,
+    "phase8_4_specific_tests": 12,
+    "command_used": ".\\\\.venv\\\\Scripts\\\\pytest.exe tests/",
+    "exit_status": 0,
+    "documentation_correction": "The Phase 8.4 report conclusion colloquially referred to 117 automated test suites passed. The correct terminology is 117 individual automated tests passed across 15 test suites."
+  },
+  "audit_d_artifact_preservation_reconciliation": {
+    "total_checked": 76,
+    "total_verified": 76,
+    "total_mismatches": 0,
+    "manifest_path": "results/phase8/phase8_4_integrity_reconciliation.csv"
+  },
+  "audit_e_conformal_coverage_reconciliation": {
+    "clean_baseline_90": {
+      "n_eval": 100,
+      "n_cov": 91,
+      "cov_pct": 91.0,
+      "mean_width": 96.65,
+      "median_width": 105.28,
+      "winkler": 122.66,
+      "miscov": 9,
+      "breach_below_lower": 8,
+      "breach_above_upper": 1
+    },
+    "clean_baseline_95": {
+      "n_eval": 100,
+      "n_cov": 96,
+      "cov_pct": 96.0,
+      "mean_width": 114.34,
+      "median_width": 126.86,
+      "winkler": 133.61,
+      "miscov": 4,
+      "breach_below_lower": 4,
+      "breach_above_upper": 0
+    },
+    "noise_kappa_0_10_mean": {
+      "n_eval": 100,
+      "mean_cov_pct": 91.0,
+      "mean_width": 96.66,
+      "mean_winkler": 123.97,
+      "mean_miscov": 9.0,
+      "mean_below_lower": 8.0,
+      "mean_above_upper": 1.0
+    },
+    "conformal_theoretical_distinction": "Split-conformal guarantees require exchangeability. Under telemetry corruption, the input distribution shifts, voiding a priori distribution-free coverage guarantees. Empirical coverage retention is an empirical measure of stress robustness, not a mathematical guarantee."
+  },
+  "audit_f_operational_recommendations_classification": {
+    "dual_redundant_transducers": {
+      "classification": "CLASS B (Supported as a research hypothesis / architectural design recommendation based on experimental dropout ranking, but hardware redundancy voting was not simulated)",
+      "status": "HYPOTHESIS"
+    },
+    "freeze_burst_detection_via_zero_diff": {
+      "classification": "CLASS B (Supported as a research hypothesis; freeze experiments proved severity, but active stiction detection was not implemented)",
+      "status": "HYPOTHESIS"
+    },
+    "three_sigma_clamping": {
+      "classification": "CLASS B (Supported as an engineering heuristic derived from drift sensitivity, but clamping logic was not tested in the pipeline)",
+      "status": "HYPOTHESIS"
+    },
+    "adaptive_conformal_scaling_1_15": {
+      "classification": "CLASS C (Unsupported by empirical evidence in FD001; arbitrary scaling multipliers do not guarantee coverage under shift)",
+      "status": "UNSUPPORTED"
+    }
+  },
+  "audit_g_preregistration_compliance": {
+    "confirmatory_experiments": [
+      "Gaussian noise kappa in {0.00, 0.10, 0.25, 0.50}",
+      "Random missingness rho in {0.00, 0.05, 0.10, 0.20}",
+      "Consecutive freeze bursts L in {3, 5, 10, 20}",
+      "Calibration drift delta in {+-0.25, +-0.50, +-1.0}",
+      "Cryptographic artifact preservation (CRIT-8.4.1)"
+    ],
+    "exploratory_additions": [
+      "Gaussian noise kappa = 0.05 (interpolated sensitivity bound)",
+      "Random missingness rho = 0.01 and 0.30 (extreme boundary exploration)",
+      "Stratified life-stage profiling under noise and missingness (bridging to Phase 8.5)"
+    ],
+    "methodological_scope_qualification": "CRIT-8.4.4 evaluated on validation cohort (Units 81-100, 4,070 cycles) where SHAP and permutation importance were audited, rather than exclusively on 100 test terminal cutoffs where early-truncation outlier mechanics invert sensor_21 degradation."
+  }
+}

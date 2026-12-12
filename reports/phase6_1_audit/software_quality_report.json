@@ -1,0 +1,48 @@
+{
+  "audit_stage": "Stage 8 - Software Quality and Reproducibility",
+  "status": "PASS",
+  "test_execution": {
+    "framework": "pytest-9.2.0",
+    "python_version": "3.11.9",
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -v --durations=10",
+    "total_collected": 69,
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 62.25,
+    "warnings_count": 0,
+    "suite_breakdown": {
+      "test_feature_engineering.py": 9,
+      "test_loader.py": 5,
+      "test_phase21_analysis.py": 3,
+      "test_phase5_models.py": 13,
+      "test_phase6_models.py": 16,
+      "test_preprocessing.py": 8,
+      "test_processed_integrity.py": 1,
+      "test_rul.py": 4,
+      "test_sequences.py": 3,
+      "test_validation.py": 7
+    }
+  },
+  "bytecode_compilation": {
+    "command": ".\\.venv\\Scripts\\python.exe -m compileall src scripts tests",
+    "exit_code": 0,
+    "syntax_errors": 0
+  },
+  "official_test_set_isolation": {
+    "verified": true,
+    "loader_tests": "tests/test_loader.py verifies raw CSV/TXT parser schema on official files",
+    "modeling_isolation": "Phase 6 training, tuning, and validation scripts (phase6_workflow.py, phase6_experiment.py, phase6_optimization.py) NEVER access test_FD001.txt or RUL_FD001.txt"
+  },
+  "reproducibility_environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.0",
+    "numpy": "2.4.6",
+    "random_seed": 42,
+    "optuna_fallback": "RandomizedSearchCV with engine-level GroupKFold (fixed seed=42)"
+  }
+}

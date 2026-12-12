@@ -1,0 +1,4 @@
+setting,unique_values,mean,std_ddof0,min,median,max,modal_value_share,constant_globally,engines_with_within_engine_variation_fraction,median_within_engine_std_ddof0
+op_setting_1,156,-6.974216532818063e-06,0.0021905915116017583,-0.0087,0.0,0.0087,0.02083207535776825,False,1.0,0.002174253267134502
+op_setting_2,13,1.9201739025421157e-06,0.00029263228405710377,-0.0006,0.0,0.0006,0.10180544653100658,False,1.0,0.00028873159112182973
+op_setting_3,1,100.0,0.0,100.0,100.0,100.0,1.0,True,0.0,0.0

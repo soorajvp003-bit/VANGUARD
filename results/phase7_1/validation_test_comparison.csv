@@ -1,0 +1,4 @@
+evaluation_protocol,engine_count,observation_count,target_type,evaluation_point,rmse,mae,median_absolute_error,r2,nasa_score,mean_error,target_variance
+Phase 6 Pooled Validation,20,4070,"Uncapped RUL [0, 362]",All trajectory cycles (pooled),30.311,21.538,13.884,0.7868,501034.3,0.616,4310.17
+Phase 6 Terminal-Cycle Validation,20,20,Uncapped RUL (exact 0.0 at failure),Terminal failure cycle only,6.144,5.586,4.928,,16.3,5.586,0.0
+Phase 7 Official Test Evaluation,100,100,"Uncapped RUL [7, 145]",Terminal observed cycle (censored),29.091,21.054,13.438,0.5099,13164.9,15.8,1726.87

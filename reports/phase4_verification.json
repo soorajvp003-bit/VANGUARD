@@ -1,0 +1,50 @@
+{
+  "notebook": "notebooks/04_feature_engineering.ipynb",
+  "training_rows": 16561,
+  "training_engines": 80,
+  "validation_rows": 4070,
+  "validation_engines": 20,
+  "random_seed": 42,
+  "validation_fraction": 0.2,
+  "split_matches_saved_phase2_report": true,
+  "engine_overlap_count": 0,
+  "test_trajectory_read": false,
+  "test_rul_reference_read": false,
+  "learned_preprocessing_fit": false,
+  "model_predictor_count_full_temporal": 360,
+  "uncapped_target_preserved": true,
+  "rul_cap": 125,
+  "figure_count": 6,
+  "figures": [
+    {
+      "path": "reports/figures/phase4_base_feature_correlations.png",
+      "bytes": 136028,
+      "sha256": "b2a0838227145cb98b7bbbc24469886ae677ad6fd2037ee279581a941c77b85d"
+    },
+    {
+      "path": "reports/figures/phase4_feature_configuration_dimensions.png",
+      "bytes": 74471,
+      "sha256": "a88bb0258a901c96043ee96b5db125da7c2c11a97c77bd11c1104eb9b0d6adbb"
+    },
+    {
+      "path": "reports/figures/phase4_operating_setting_distributions.png",
+      "bytes": 102176,
+      "sha256": "ff143680ac55856e22c4c29d14dc28fbeae50a253492f879e1dc69fedeb155d9"
+    },
+    {
+      "path": "reports/figures/phase4_setting_sensor_relationships.png",
+      "bytes": 373460,
+      "sha256": "5d792af760de2f2ad957040370a49fa780388517d82a6b82463a04abf6560900"
+    },
+    {
+      "path": "reports/figures/phase4_temporal_feature_example.png",
+      "bytes": 223261,
+      "sha256": "ce6eb005dee4a7885c493e3e1cbf3a10c807cec186510aee5378b4369193774a"
+    },
+    {
+      "path": "reports/figures/phase4_temporal_feature_warmup.png",
+      "bytes": 51973,
+      "sha256": "830ccb96495affca3142455119d116ad7bc4488a38a775362b2fe81d3f16a329"
+    }
+  ]
+}

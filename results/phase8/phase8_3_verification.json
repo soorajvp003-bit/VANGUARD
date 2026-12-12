@@ -1,0 +1,76 @@
+{
+  "subphase": "Phase 8.3: Calibration Analysis",
+  "gate_status": "PASSED",
+  "gate_criteria": {
+    "CRIT-8.3.1 (Late-Life Width Sharpening)": {
+      "metric": "Late-Life Width < Fleet Width",
+      "late_life_width_90": 79.80206798946496,
+      "fleet_width_90": 96.65309269165039,
+      "passed": true
+    },
+    "CRIT-8.3.2 (Winkler Score Tabulation)": {
+      "metric": "Winkler Score IS_alpha finite across fleet and stages",
+      "fleet_winkler_90": 122.66193050903321,
+      "fleet_winkler_95": 133.6110446875,
+      "passed": true
+    },
+    "CRIT-8.3.3 (Engine Miscoverage & Boundary Distances)": {
+      "metric": "All 100 test engines evaluated for boundary distances",
+      "miscovered_engine_count_90": 9,
+      "miscovered_engine_count_95": 4,
+      "passed": true
+    }
+  },
+  "calibration_error_summary": {
+    "split_conformal": {
+      "expected_calibration_error_pct": 1.7444444444444445,
+      "rms_calibration_error_pct": 2.3069941963997707,
+      "max_calibration_error_pct": 6.000000000000005,
+      "mean_signed_deviation_pct": 0.45555555555555494
+    },
+    "normalized_conformal": {
+      "expected_calibration_error_pct": 3.388888888888889,
+      "rms_calibration_error_pct": 3.804967513366938,
+      "max_calibration_error_pct": 6.999999999999995,
+      "mean_signed_deviation_pct": -3.388888888888889
+    },
+    "naive_gaussian": {
+      "expected_calibration_error_pct": 8.066666666666665,
+      "rms_calibration_error_pct": 10.19585972616118,
+      "max_calibration_error_pct": 18.000000000000004,
+      "mean_signed_deviation_pct": 7.799999999999999
+    }
+  },
+  "binomial_coverage_confidence_intervals": {
+    "coverage_90": {
+      "observed_pct": 91.0,
+      "clopper_pearson_ci95": [
+        83.60177449703647,
+        95.80164043716077
+      ],
+      "wilson_score_ci95": [
+        83.7737871472837,
+        95.19274599974348
+      ]
+    },
+    "coverage_95": {
+      "observed_pct": 96.0,
+      "clopper_pearson_ci95": [
+        90.074284328734,
+        98.89955060138118
+      ],
+      "wilson_score_ci95": [
+        90.16292856411208,
+        98.43366960084523
+      ]
+    }
+  },
+  "artifacts_generated": [
+    "results\\phase8\\phase8_3_calibration_metrics.csv",
+    "results\\phase8\\phase8_3_calibration_curve.csv",
+    "results\\phase8\\phase8_3_lifestage_calibration.csv",
+    "results\\phase8\\phase8_3_engine_calibration_diagnostics.csv",
+    "results\\phase8\\phase8_3_miscovered_engines.csv",
+    "reports\\figures\\phase8\\phase8_3_calibration_diagnostics.png"
+  ]
+}

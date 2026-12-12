@@ -1,0 +1,184 @@
+{
+  "artifacts": {
+    "data/interim/split_report.json": {
+      "bytes": 1304,
+      "sha256": "2a00b2f6cb0fab25a2969bddacd5dad88f97a50a1f28bf36a4da65da52961414"
+    },
+    "data/interim/test_FD001_labeled.csv": {
+      "bytes": 2264857,
+      "sha256": "741d93f74d7fab896ce4e49a011b6c6cea98e7c42ee1b50a661c97696d47feb7"
+    },
+    "data/interim/train_labeled.csv": {
+      "bytes": 2857797,
+      "sha256": "c56ed50af4203aeb3f5e267934ceffcbfa4e8c71888dc63523865d68c8d6b7a7"
+    },
+    "data/interim/validation_labeled.csv": {
+      "bytes": 702305,
+      "sha256": "af6bc3d063d1c240430d84c4be6817b435505e5b8ede0b366bf8fb37012ef2d7"
+    },
+    "data/processed/manifest.json": {
+      "bytes": 1916,
+      "sha256": "e83a0741298fce1ac2f8b1cdd668cc1ad2060ffb835fc4636c9a15b16788cac5"
+    },
+    "data/processed/scaler_metadata.json": {
+      "bytes": 6846,
+      "sha256": "d8ec727a6349a4d7278c2406c4aca92ec29d458b3393b26115bbeffa62fe2543"
+    },
+    "data/processed/split_report.md": {
+      "bytes": 916,
+      "sha256": "c8d378d564ba7b6a021af923b27e51f6becfb5346972b431b305c8ee28d1462a"
+    },
+    "data/processed/test_FD001_minmax_scaled.csv": {
+      "bytes": 4519117,
+      "sha256": "67333880ab319479bef3065c42114a6e43f38e022ea3fcc009f4c50a0ba9bcb5"
+    },
+    "data/processed/test_FD001_standard_scaled.csv": {
+      "bytes": 5717396,
+      "sha256": "c42ae669baf00a8f5cb8566d5725ee08e4cbdf5abac5e3d0613dd9d1f028fca5"
+    },
+    "data/processed/train_minmax_scaled.csv": {
+      "bytes": 5700525,
+      "sha256": "9625f61c7223426879e23c736078bc72bc025cf56fec4ab2470df72bdbe8c784"
+    },
+    "data/processed/train_standard_scaled.csv": {
+      "bytes": 7202019,
+      "sha256": "66b0b74fbd59b23bfed3562d1e883d7679be7bb3d17cafa11ff04da0ccf66b6a"
+    },
+    "data/processed/validation_minmax_scaled.csv": {
+      "bytes": 1402018,
+      "sha256": "0424682136cf8df5b86205df6bc0902060299da889951ef7a1c61d6772abbf11"
+    },
+    "data/processed/validation_standard_scaled.csv": {
+      "bytes": 1768518,
+      "sha256": "3bc3284fa11c03861119c03ceb42351e1f0c4e78668b10df0006bc4230cec97d"
+    },
+    "reports/constant_feature_filter_disabled_metadata.json": {
+      "bytes": 1372,
+      "sha256": "238f084522427930c6b21f02b86d087ce2c5b3c1ffeb39eb2cdfc3bdfff38a3e"
+    },
+    "reports/constant_feature_filter_metadata.json": {
+      "bytes": 1480,
+      "sha256": "3e2284623a5e8966bde75314c05852e78509cfbf8e0cd02e68c5ecf5bae3002c"
+    },
+    "reports/dataset_inspection.json": {
+      "bytes": 2695,
+      "sha256": "ef876adabdfc6f57a939a7f169ea762181f8c42ddf19fd112d817bab6d9a3903"
+    },
+    "reports/dataset_inspection.md": {
+      "bytes": 607,
+      "sha256": "327d6708954f35c6e1d306c266ee5b0a0b8d986d0e0c04db3d1ee02b85358f5f"
+    },
+    "reports/eda_summary.md": {
+      "bytes": 2634,
+      "sha256": "c88576c9451d60cba0f0cca211349af8917f112b663828212e572ecdcdddc9a6"
+    },
+    "reports/figures/fd001_early_late_sensor_comparison.png": {
+      "bytes": 163749,
+      "sha256": "b768aa9c6d0ee0664e4a4bb15d37802ee4081741df07b410e42aff5608623deb"
+    },
+    "reports/figures/fd001_operating_setting_distributions.png": {
+      "bytes": 97919,
+      "sha256": "57c91c63bb02c549b621a9ef3528ee9c1a26a93738504d03a1a2cc6bd4d618ad"
+    },
+    "reports/figures/fd001_representative_sensor_trajectories.png": {
+      "bytes": 803381,
+      "sha256": "2decded19c4cd76aff443ba3552c0d69dff9fbb0f14d05b17b80ec38904fcf00"
+    },
+    "reports/figures/fd001_sensor_correlation.png": {
+      "bytes": 137957,
+      "sha256": "94bda5cc50b503ac61d0768c5de7f013d597084d9bf16be80880e46dc011c593"
+    },
+    "reports/figures/fd001_sensor_distributions.png": {
+      "bytes": 488859,
+      "sha256": "e7e13dd5778d879d382b37f0584cacfd78986af805abce7877da6111a1cf3da6"
+    },
+    "reports/figures/fd001_trajectory_lengths.png": {
+      "bytes": 67527,
+      "sha256": "a815eb5383f99b2db4119c2f6bb752d497682eda026effe6c4fc4dcd364d327d"
+    },
+    "reports/figures/phase21_iqr_outlier_engine_counts.png": {
+      "bytes": 44861,
+      "sha256": "c7e719109e2399f3a70ae9adb3ae9eabaadbd429f943ead2e4237c275f81662c"
+    },
+    "reports/figures/phase21_iqr_outliers_by_stage_and_cycle.png": {
+      "bytes": 331626,
+      "sha256": "abdbd239d3adf1b389eb8349e63d24f115dbe846f41b651b00250aaa75f782e7"
+    },
+    "reports/figures/phase21_sensor_correlation_distributions.png": {
+      "bytes": 489330,
+      "sha256": "34e4fc5b10f43b230168ed0674bf04604ccd3439166f7d20895c7e32901f75ef"
+    },
+    "reports/figures/phase21_sensor_correlation_stage_heatmaps.png": {
+      "bytes": 210792,
+      "sha256": "13f35e019f91685f1ccc3220be6576161a47f5255adb0de5124abac22c73cd38"
+    },
+    "reports/repeated_split_report.json": {
+      "bytes": 10630,
+      "sha256": "411ea2b24ed0e57f38736e7bf868ea10bcc8774cd1dce43ca71021df0813864f"
+    },
+    "reports/repeated_split_report.md": {
+      "bytes": 856,
+      "sha256": "ef36ec89efc2e5e857761599f690643a0c007c123fb1b28c6e033d102c16e037"
+    },
+    "reports/split_report.json": {
+      "bytes": 1304,
+      "sha256": "2a00b2f6cb0fab25a2969bddacd5dad88f97a50a1f28bf36a4da65da52961414"
+    },
+    "reports/split_report.md": {
+      "bytes": 916,
+      "sha256": "c8d378d564ba7b6a021af923b27e51f6becfb5346972b431b305c8ee28d1462a"
+    },
+    "reports/tables/fd001_iqr_outlier_summary.csv": {
+      "bytes": 668,
+      "sha256": "ff53843edd335a7e6a01a4efcb13560bcfeb41af8e1ef51e07e6913bb196030e"
+    },
+    "reports/tables/fd001_per_engine_sensor_trends.csv": {
+      "bytes": 901,
+      "sha256": "60fbf7a2fe934312439fe57bf6818d7b0e1957c5353886413b7d4601a00ea7f4"
+    },
+    "reports/tables/fd001_top_correlations.csv": {
+      "bytes": 1211,
+      "sha256": "93729b39434f7a79cf97c8d2bfa085f2796d1f31e35d959e85ec35a670600d06"
+    },
+    "reports/tables/fd001_train_sensor_summary.csv": {
+      "bytes": 1436,
+      "sha256": "a479c3249b7b480c80f9d5ec4b83f105925e9801e7abde3214d603a120e6f31f"
+    },
+    "reports/tables/fd001_train_sensor_variability.csv": {
+      "bytes": 1940,
+      "sha256": "16238082cbc6986f8e120921c0e2f135cf0ddaa75afea34c65200f71f8917927"
+    },
+    "reports/tables/phase21_constant_sensor_investigation.csv": {
+      "bytes": 2304,
+      "sha256": "91ef7d889f7892be94f9d650aae0771897f79286a266b7cb2eab4275ff8fe1b0"
+    },
+    "reports/tables/phase21_iqr_engine_summary.csv": {
+      "bytes": 118666,
+      "sha256": "0f6be51bf371f9bf3e5a7a8531381e0ee2a6ab74e86179d242af4b8237557f9e"
+    },
+    "reports/tables/phase21_iqr_flagged_observations.csv": {
+      "bytes": 310598,
+      "sha256": "6cb103b5c164c03de92de6caaf93d64b330565a69eb6233479a511804465a8fb"
+    },
+    "reports/tables/phase21_iqr_sensor_summary.csv": {
+      "bytes": 1792,
+      "sha256": "8f16aaf0e58b2de42cb3e46007c801297360830c78bc6f057b10e1cfec1ba3ba"
+    },
+    "reports/tables/phase21_iqr_stage_summary.csv": {
+      "bytes": 3860,
+      "sha256": "3e7e76ad904b993faf514df1a4fc87bc705330997a21c2aa10c5f4e42beaaf25"
+    },
+    "reports/tables/phase21_per_engine_sensor_correlations.csv": {
+      "bytes": 18619,
+      "sha256": "cdc9436954a7e9c71a8f950eb9692196f1326fa498f7f73e8c2883dda2ce0004"
+    },
+    "reports/tables/phase21_per_engine_stage_sensor_correlations.csv": {
+      "bytes": 65032,
+      "sha256": "6a5e3d10ae0f36e10a51a26edfa2385c90ff59d6931eb1c20f5971c94e1ec937"
+    },
+    "reports/tables/phase21_pooled_stage_sensor_correlations.csv": {
+      "bytes": 750,
+      "sha256": "db1dd090e7e4bc5e230698cb0431e4c4b9d49290ae88f7d345b1040e8d6d1bfd"
+    }
+  }
+}

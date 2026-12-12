@@ -1,0 +1,20 @@
+{
+  "model_name": "xgboost",
+  "phase": "Phase 7 Final Full Training",
+  "feature_configuration": "F2_temporal_means_slopes",
+  "predictor_count": 150,
+  "random_seed": 42,
+  "training_engines": 100,
+  "training_rows": 20631,
+  "hyperparameters": {
+    "colsample_bytree": 0.7511572371061874,
+    "learning_rate": 0.011926324174062874,
+    "max_depth": 6,
+    "min_child_weight": 9,
+    "n_estimators": 515,
+    "reg_alpha": 2.8164410892276965,
+    "reg_lambda": 4.468748522859245,
+    "subsample": 0.7047898756660642,
+    "tree_method": "approx"
+  }
+}

@@ -1,0 +1,13 @@
+degradation_stage,sensor_1,sensor_2,observations,engine_count,pearson_r
+early,sensor_9,sensor_14,6879,100,0.7976923828936697
+early,sensor_11,sensor_12,6879,100,-0.6664050702574219
+early,sensor_4,sensor_11,6879,100,0.6138995453498329
+early,sensor_8,sensor_13,6879,100,0.7024744833271455
+intermediate,sensor_9,sensor_14,6847,100,0.8534331935390143
+intermediate,sensor_11,sensor_12,6847,100,-0.6525362802283877
+intermediate,sensor_4,sensor_11,6847,100,0.5992023664637054
+intermediate,sensor_8,sensor_13,6847,100,0.6884417767745037
+late,sensor_9,sensor_14,6905,100,0.983876703442362
+late,sensor_11,sensor_12,6905,100,-0.7716762333459651
+late,sensor_4,sensor_11,6905,100,0.7559868751073533
+late,sensor_8,sensor_13,6905,100,0.8183853951494711

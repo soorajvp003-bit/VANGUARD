@@ -1,0 +1,33 @@
+﻿# Python environments and caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local data: NASA archive and derived files are not committed
+/data/raw/**
+/data/interim/**
+/data/processed/**
+!/data/**/README.md
+
+# Generated reports and figures are retained as project outputs
+# Local editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Private keys and credentials
+*.pem
+*.key
+credentials.json
+secrets.json

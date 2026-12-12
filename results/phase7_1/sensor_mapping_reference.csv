@@ -1,0 +1,22 @@
+sensor_channel,symbol,standard_description,units,phase7_original_description,phase7_1_audit_status
+sensor_1,T2,Total temperature at fan inlet,°R,Total temperature at fan inlet,Verified
+sensor_2,T24,Total temperature at LPC outlet,°R,Total temperature at LPC outlet,Verified
+sensor_3,T30,Total temperature at HPC outlet,°R,Total temperature at HPC outlet,Verified
+sensor_4,T50,Total temperature at LPT outlet,°R,LPT exit temperature,Verified
+sensor_5,P2,Pressure at fan inlet,psia,Pressure at fan inlet,Verified
+sensor_6,P15,Total pressure in bypass duct,psia,Total pressure in bypass duct,Verified
+sensor_7,P30,Total pressure at HPC outlet,psia,Total pressure at HPC outlet,Verified
+sensor_8,Nf,Physical fan speed,rpm,Physical fan speed,Verified
+sensor_9,Nc,Physical core speed,rpm,Physical core speed,Verified
+sensor_10,epr,Engine pressure ratio (P50/P2),--,Engine pressure ratio,Verified
+sensor_11,Ps30,Static pressure at HPC outlet,psia,Static pressure at HPC outlet,Verified
+sensor_12,phi,Ratio of fuel flow to Ps30,pps/psi,Ratio of fuel flow to Ps30,Verified
+sensor_13,NRf,Corrected fan speed,rpm,Corrected fan speed,Verified
+sensor_14,NRc,Corrected core speed,rpm,Corrected core speed,Verified
+sensor_15,BPR,Bypass ratio,--,Bypass ratio,Verified
+sensor_16,farB,Burner fuel-air ratio,--,Burner fuel-air ratio,Verified
+sensor_17,htBleed,Bleed Enthalpy,--,Bleed Enthalpy,Verified
+sensor_18,Nf_dmd,Demanded fan speed,rpm,Demanded fan speed,Verified
+sensor_19,PCNfR_dmd,Demanded corrected fan speed,rpm,Demanded corrected fan speed,Verified
+sensor_20,W31,HPT coolant bleed,lbm/s,HPT coolant bleed,Verified
+sensor_21,W32,LPT coolant bleed,lbm/s,Erroneously labeled as HPT coolant bleed in Phase 7 report,CORRECTED to Low Pressure Turbine (LPT) coolant bleed (W32)

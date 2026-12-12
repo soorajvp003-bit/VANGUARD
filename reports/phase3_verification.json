@@ -1,0 +1,58 @@
+{
+  "notebook": "notebooks/03_exploratory_data_analysis.ipynb",
+  "cell_count": 21,
+  "code_cell_count": 10,
+  "stored_cell_errors": [],
+  "baseline_split_matches_saved_report": true,
+  "random_seed": 42,
+  "validation_fraction": 0.2,
+  "training_engine_count": 80,
+  "training_row_count": 16561,
+  "validation_engine_count": 20,
+  "validation_row_count": 4070,
+  "train_validation_engine_overlap_count": 0,
+  "test_rul_reference_loaded_by_notebook": false,
+  "figure_count": 8,
+  "figures": [
+    {
+      "path": "reports/figures/phase3_fd001_early_late_sensor_comparison.png",
+      "bytes": 134204,
+      "sha256": "481e2da201c1ce2ac6d7925092251b828bac3acce60ddc11c891c03070bf39d4"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_engine_lifecycles.png",
+      "bytes": 44132,
+      "sha256": "139ae4306783fe1d42cd2815be491966f72a9e9f1db538b27cee2b34d3ab7e1f"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_individual_engine_trajectories.png",
+      "bytes": 748462,
+      "sha256": "b72abbe1a0d72f2b94c04af81febae645fc66d34dab5a0f39c40d1a635b8912a"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_selected_sensor_vs_rul.png",
+      "bytes": 1155870,
+      "sha256": "cbb412d8b8a16c5a0d1d72d8570279781e30f67cfc33f20f80eb9eba7960e776"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_sensor_correlation_heatmap.png",
+      "bytes": 110432,
+      "sha256": "83fcb758ae444e80248ef00a7656a2132f7f96a16a36bb5419e609e0b6ca3caf"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_sensor_distributions.png",
+      "bytes": 525839,
+      "sha256": "3fbb797af5ba86314be961c1e1f14454c5a8e816f6601c4ed42b3097b9e61d56"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_sensor_normalized_lifecycle_profiles.png",
+      "bytes": 312989,
+      "sha256": "994e2204cbc28114a5a396ab8411f335f8423827cd3b1cd02da76620ce7f9e2b"
+    },
+    {
+      "path": "reports/figures/phase3_fd001_training_rul_distribution.png",
+      "bytes": 60263,
+      "sha256": "fbf1f7bf8e66c69a7ea469ba1381f8413ab5541e4e443663f16a95c3839a4e44"
+    }
+  ]
+}

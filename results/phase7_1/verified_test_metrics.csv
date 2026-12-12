@@ -1,0 +1,2 @@
+rmse,mae,median_absolute_error,r2,nasa_score,mean_error,error_std,min_absolute_error,max_absolute_error,pct_within_10,pct_within_20,pct_within_30,actual_target_variance,actual_target_variance_sample
+29.091334554296402,21.05413,13.4375,0.5099191356718538,13165.02791709615,15.799829999999995,24.54991036872074,0.0710000000000015,84.011,42.0,59.0,70.0,1726.8695999999995,1744.312727272727

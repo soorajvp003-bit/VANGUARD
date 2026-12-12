@@ -1,0 +1,57 @@
+{
+  "audit_phase": "Phase 7.1 - Post-Implementation Research Audit & Methodological Correction",
+  "overall_status": "PASS",
+  "total_checks": 6,
+  "passed_checks": 6,
+  "failed_checks": 0,
+  "checks": [
+    {
+      "check_name": "protected_artifact_preservation",
+      "expected": "0 mismatches across 38 files",
+      "actual": "0 mismatches",
+      "status": "PASS",
+      "evidence": "preservation_manifest_before.csv vs preservation_manifest_after.csv",
+      "notes": "Cryptographic SHA-256 match"
+    },
+    {
+      "check_name": "test_metric_reproduction",
+      "expected": "RMSE 29.091, MAE 21.054",
+      "actual": "RMSE 29.091335, MAE 21.054130",
+      "status": "PASS",
+      "evidence": "verified_test_metrics.csv",
+      "notes": "Discrepancy: RMSE diff=3.10e-05, MAE diff=1.84e-05"
+    },
+    {
+      "check_name": "terminal_validation_extraction",
+      "expected": "20 engines with actual RUL 0.0, RMSE \u2248 6.14 cycles",
+      "actual": "20 engines, RMSE 6.144, MAE 5.586",
+      "status": "PASS",
+      "evidence": "terminal_validation_predictions.csv",
+      "notes": "Extracted from Phase 6 validation predictions"
+    },
+    {
+      "check_name": "validation_permutation_importance",
+      "expected": "150 features, top feature sensor_4__rolling_mean__w10",
+      "actual": "150 features, top feature sensor_4__rolling_mean__w10 (delta_rmse: 3.852)",
+      "status": "PASS",
+      "evidence": "validation_permutation_importance.csv",
+      "notes": "Computed strictly on 4,070 validation rows without test labels"
+    },
+    {
+      "check_name": "sensor_mapping_correction",
+      "expected": "sensor_21 is LPT coolant bleed (W32)",
+      "actual": "sensor_21 description: LPT coolant bleed",
+      "status": "PASS",
+      "evidence": "sensor_mapping_reference.csv",
+      "notes": "Verified against standard NASA documentation"
+    },
+    {
+      "check_name": "corrected_documentation_delivery",
+      "expected": "Both phase7_corrected_report.md and phase7_1_final_research_audit.md exist",
+      "actual": "phase7_corrected_report: True, phase7_1_final_research_audit: True",
+      "status": "PASS",
+      "evidence": "reports/phase7/ and reports/phase7_1/",
+      "notes": "Historical reports preserved untouched"
+    }
+  ]
+}
